@@ -1,6 +1,10 @@
+In Apache jmeter 3.0 version it has given reportgeneration properties file ,if you open that file it will display all report generation configuration details,simply copy those jmeter.reportgenerator configuration in User Properties file
+
+------------------------
+Now run following command :+1
 
 
-                  jmeter -g E:\JMETER_Tutorials\Software-Testing.csv -o E:\JMETER_Tutorials\HTMLReports
+                  jmeter -g C:\vaquarkhan\Software-Testing.csv -o C:\vaquarkhan\Reports
 
 
 ------------------------
