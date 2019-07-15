@@ -393,7 +393,7 @@ Application droplets need to be rebuilt when there are new dependencies to pull 
 #### Window CLI
 
        cf uups VkhanService_users  -p 
- '{\"service_uri\":\"https://vkhanroute.app.dev.xx.pcf.vkhan.com/path\",\"app_username\":\"Test;Test1\",\"app_password\":\"password1;password2\"}'
+{\"service_uri\":\"https://vkhanroute.app.dev.xx.pcf.vkhan.com/path\",\"app_username\":\"Test;Test1\",\"app_password\":\"password1;password2\"}'
 
 Note you neeed to add skip char
 
