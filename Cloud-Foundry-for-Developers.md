@@ -35,6 +35,7 @@ CLI Push Build:
 # User define route
   - route: appname.app.xx.yy.pcf.vaquarkhan.com
 
+---------------------------------------------------
 manifest.yml
 
     applications:
@@ -68,3 +69,11 @@ Set Log level
        cf restart <Appname>
        cf restage <Appname>
        cf bgrestage <Appname>
+
+------------------------
+
+# Cheat Sheet
+- https://blog.anynines.com/cloud-foundry-command-line-cheat-sheet/
+- https://dzone.com/refcardz/cloud-foundry?chapter=1
+- https://github.com/dennyzhang/cheatsheet-bosh-A4
+
