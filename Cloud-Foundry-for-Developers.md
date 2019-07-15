@@ -3,7 +3,7 @@
 
 -----------------
 
-CLI Push Build:
+### CLI Push Build:
 
     cf login -a api.sys.xx.yy.pcf.vaquarkhan.com -u  <urPCFLoginID?
 
@@ -12,11 +12,11 @@ CLI Push Build:
     cf push <Appname>
 
 
-#### bg-restage will not give any downtime .
+### bg-restage will not give any downtime .
 
  - https://plugins.cloudfoundry.org/
 
-## Perform a zero-downtime restage of an application over the top of an old one (highly inspired by autopilot)
+### Perform a zero-downtime restage of an application over the top of an old one (highly inspired by autopilot)
 
            install:
            cf install-plugin -r CF-Community "bg-restage"
@@ -25,18 +25,18 @@ CLI Push Build:
 
 
 -----------------------------------------
- ## Internal route 
+ ### Internal route 
    
       random-route: true
 
-# Random route
+### Random route
       no-route: true
 
-# User define route
+### User define route
   - route: appname.app.xx.yy.pcf.vaquarkhan.com
 
 ---------------------------------------------------
-manifest.yml
+### manifest.yml
 
     applications:
        - name: <Appname>
@@ -60,7 +60,7 @@ manifest.yml
 
 ------------------------------
 
-Set Log level 
+### Set Log level 
 
            cf set-env <app_name>  LOGGING_LEVEL_ROOT INFO
 
@@ -72,7 +72,7 @@ Set Log level
 
 ------------------------
 
-# Cheat Sheet
+### Cheat Sheet
 - https://blog.anynines.com/cloud-foundry-command-line-cheat-sheet/
 - https://dzone.com/refcardz/cloud-foundry?chapter=1
 - https://github.com/dennyzhang/cheatsheet-bosh-A4
