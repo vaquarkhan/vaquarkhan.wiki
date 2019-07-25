@@ -1,4 +1,4 @@
-Blocking vs. Non-Blocking Client
+#### Blocking vs. Non-Blocking Client
 
 NOTE: As of 5.0, the non-blocking, reactive org.springframework.web.reactive.client.WebClient offers a modern alternative to the RestTemplate with efficient support for both sync and async, as well as streaming scenarios. The RestTemplate will be deprecated in a future version and will not have major new features added going forward.
 
@@ -7,7 +7,7 @@ NOTE: As of 5.0, the non-blocking, reactive org.springframework.web.reactive.cli
 - https://www.baeldung.com/spring-webclient-resttemplate
 
 
-RestTemplate :-
+### RestTemplate Example :-
 
 
     package com.khan.vaquar.service;
@@ -34,18 +34,20 @@ RestTemplate :-
        @Component
        public class RestTemplateDemo {
 	private static final Logger log = LoggerFactory.getLogger(RestTemplateDemo.class);
-	@Value("${external.api.uri}")
+	@Value("${external.api.uri}") //any external apl want to call read from properties file
 	private String externalUrl;
-	@Value("${external.api.username}")
+	@Value("${external.api.username}")//read from properties file
 	private String externalApiUsername;
-	@Value("${external.api.password}")
+	@Value("${external.api.password}")//read from properties file
 	private String externalApiPassword;
-	@Value("${external.api.connection.timeout}")
+	@Value("${external.api.connection.timeout}")//read from properties file
 	private String externalApiConnectionTimeOut;
-	@Value("${external.api.read.timeout}")
+	@Value("${external.api.read.timeout}")//read from properties file
 	private String externalApiReadTimeOut;
 
-
+        /**
+        * this public method call from outside any controller ,service ,etc
+        */
 	public String retrieveData(String id, String name) {
 		
 		HttpHeaders headers =createHeader();
