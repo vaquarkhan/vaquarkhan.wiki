@@ -1,0 +1,101 @@
+RestTemplate :-
+
+
+    package com.khan.vaquar.service;
+
+     import java.io.PrintWriter;
+     import java.io.StringWriter;
+     import java.util.Base64;
+     import org.slf4j.Logger;
+     import org.slf4j.LoggerFactory;
+     import org.springframework.beans.factory.annotation.Value;
+     import org.springframework.context.annotation.Bean;
+     import org.springframework.http.HttpEntity;
+     import org.springframework.http.HttpHeaders;
+     import org.springframework.http.HttpMethod;
+     import org.springframework.http.MediaType;
+     import org.springframework.http.ResponseEntity;
+     import org.springframework.http.client.SimpleClientHttpRequestFactory;
+     import org.springframework.stereotype.Component;
+     import org.springframework.web.client.RestTemplate;
+     import com.fasterxml.jackson.core.JsonProcessingException;
+     import com.fasterxml.jackson.databind.ObjectMapper;
+
+
+       @Component
+       public class RestTemplateDemo {
+	private static final Logger log = LoggerFactory.getLogger(RestTemplateDemo.class);
+	@Value("${external.api.uri}")
+	private String externalUrl;
+	@Value("${external.api.username}")
+	private String externalApiUsername;
+	@Value("${external.api.password}")
+	private String externalApiPassword;
+	@Value("${external.api.connection.timeout}")
+	private String externalApiConnectionTimeOut;
+	@Value("${external.api.read.timeout}")
+	private String externalApiReadTimeOut;
+
+
+	public String retrieveData(String id, String name) {
+		
+		HttpHeaders headers =createHeader();
+		String requestJson = "{\"name\":\"" + name + "\"}";
+		HttpEntity<String> request = new HttpEntity<String>(requestJson, headers);
+		// external call time
+		long startTime = System.currentTimeMillis();
+		ResponseEntity<String> response = customRestTemplate().exchange(externalUrl, HttpMethod.POST, request,	 
+                String.class);
+		long endTime = System.currentTimeMillis();
+		long duration = (endTime - startTime); // divide by 1000000 to get milliseconds.
+		log.info("{\"RestTemplateDemo\":{\"id\":\"" + id + "\",\"external call duration\":" + duration + "}}");
+		ObjectMapper mapper = new ObjectMapper();
+		return response.getBody();
+	}
+	
+           @Bean
+             public RestTemplate customRestTemplate() {
+               SimpleClientHttpRequestFactory httpRequestFactory = createRequestFactory();
+               RestTemplate  restTemplate= new RestTemplate(httpRequestFactory);
+             return restTemplate;
+            }
+	/**
+	 * connection time out
+	 * @return
+	 */
+	private SimpleClientHttpRequestFactory createRequestFactory() {
+		SimpleClientHttpRequestFactory _requestFactory = new SimpleClientHttpRequestFactory();
+		_requestFactory.setConnectTimeout(Integer.valueOf(connectionTimeOut));
+		_requestFactory.setReadTimeout(Integer.valueOf(readTimeOut));
+		return _requestFactory;
+	}
+	
+	/**
+	 * Create header
+	 * @return
+	 */
+	private HttpHeaders createHeader() {
+		HttpHeaders headers = new HttpHeaders();
+		String userPass = externalApiUsername + ":" + externalApiPassword;
+		String authHeaderValue = "Basic " + Base64.getEncoder().encodeToString(userPass.getBytes());
+		headers.set(HttpHeaders.AUTHORIZATION, authHeaderValue);
+		headers.setContentType(MediaType.APPLICATION_JSON);
+		return headers;
+		
+	}
+	/**
+	 * Method using to print stack trace in logs
+	 * @param e
+	 * @return
+	 */
+	private String pringtStackTrace(Exception exception) {
+		if(null ==exception) {
+			return "";
+		}
+		StringWriter sw = new StringWriter();
+		PrintWriter pw = new PrintWriter(sw);
+		exception.printStackTrace(pw);
+		String sStackTrace = sw.toString(); 
+		return sStackTrace;
+	}
+	
