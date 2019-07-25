@@ -1,4 +1,8 @@
 Blocking vs. Non-Blocking Client
+
+NOTE: As of 5.0, the non-blocking, reactive org.springframework.web.reactive.client.WebClient offers a modern alternative to the RestTemplate with efficient support for both sync and async, as well as streaming scenarios. The RestTemplate will be deprecated in a future version and will not have major new features added going forward.
+
+
 - https://www.baeldung.com/spring-webclient-resttemplate
 
 
