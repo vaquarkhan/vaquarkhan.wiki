@@ -137,3 +137,8 @@ NOTE: As of 5.0, the non-blocking, reactive org.springframework.web.reactive.cli
 - https://dzone.com/articles/reactor-core-tutorial
 - https://ordina-jworks.github.io/reactive/2016/12/12/Reactive-Programming-Spring-Reactor.html
 --------------------------------
+### KafkaTemplate Example
+ - https://docs.spring.io/spring-kafka/reference/html/
+ - https://www.baeldung.com/spring-kafka
+- https://memorynotfound.com/spring-kafka-consume-producer-example/
+
