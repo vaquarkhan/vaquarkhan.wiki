@@ -3,7 +3,11 @@
 NOTE: As of 5.0, the non-blocking, reactive org.springframework.web.reactive.client.WebClient offers a modern alternative to the RestTemplate with efficient support for both sync and async, as well as streaming scenarios. The RestTemplate will be deprecated in a future version and will not have major new features added going forward.
 
 -----------------------------------
+![Alt Text](https://res.cloudinary.com/practicaldev/image/fetch/s--VHl9cexS--/c_limit%2Cf_auto%2Cfl_progressive%2Cq_auto%2Cw_880/https://thepracticaldev.s3.amazonaws.com/i/sh7w6d8vc5cj05yhjw2h.png )
 
+
+
+- https://dzone.com/articles/raw-performance-numbers-spring-boot-2-webflux-vs-s
 - https://www.baeldung.com/spring-webclient-resttemplate
 
 
@@ -110,3 +114,8 @@ NOTE: As of 5.0, the non-blocking, reactive org.springframework.web.reactive.cli
 		return sStackTrace;
 	}
 	
+--------------------------------
+
+### Webclient Example:
+
+- https://howtoprogram.xyz/2017/10/28/reactive-http-client-spring-5-webclient/
