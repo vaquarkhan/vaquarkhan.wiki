@@ -1,3 +1,7 @@
+Blocking vs. Non-Blocking Client
+- https://www.baeldung.com/spring-webclient-resttemplate
+
+
 RestTemplate :-
 
 
