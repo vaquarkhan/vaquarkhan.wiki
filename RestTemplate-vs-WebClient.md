@@ -119,3 +119,9 @@ NOTE: As of 5.0, the non-blocking, reactive org.springframework.web.reactive.cli
 ### Webclient Example:
 
 - https://howtoprogram.xyz/2017/10/28/reactive-http-client-spring-5-webclient/
+
+
+
+
+--------------------------------
+### Junit Test for Rest client and Webflux
