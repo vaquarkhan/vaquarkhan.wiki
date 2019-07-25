@@ -124,21 +124,32 @@ NOTE: As of 5.0, the non-blocking, reactive org.springframework.web.reactive.cli
 
 
 --------------------------------
+
 ### Junit Test for Rest client and Webflux
 
  - https://stackoverflow.com/questions/45301220/how-to-mock-spring-webclient-in-unit-test
  - https://stackoverflow.com/questions/45301220/how-to-mock-spring-webclient-in-unit-test?rq=1
  - https://docs.spring.io/spring-boot/docs/1.5.2.RELEASE/reference/html/boot-features-testing.html
+
 --------------------------------
+
 ### Mono-vs-Flux
- Flux is a stream which can emit 0..N elements:
+  Flux is a stream which can emit 0..N elements:Flux, which will emit zero or multiple, possibly infinite, results and then completes.
   - Flux<String> fl = Flux.just("a", "b", "c");
- Mono is a stream of 0..1 elements:
-  - Mono<String> mn = Mono.just("hello");
+ 
+  Mono is a stream of 0..1 elements: Mono, which will complete after emitting a single result
+   - Mono<String> mn = Mono.just("hello");
+
+
+Note : there's no particular order when processing these items. It could be that the first number has already been printed on the console, while the third item is hasn't been multiplied by two yet.
+
+So, If you have a Mono<ServerResponse>, which means that as soon as the ServerResponse is available, the WebFlux framework can utilize it. When there is only one ServerResponse expected, it's a Mono and not a Flux.
 
 - https://dzone.com/articles/reactor-core-tutorial
 - https://ordina-jworks.github.io/reactive/2016/12/12/Reactive-Programming-Spring-Reactor.html
+
 --------------------------------
+
 ### KafkaTemplate Example
  - https://docs.spring.io/spring-kafka/reference/html/
  - https://www.baeldung.com/spring-kafka
