@@ -125,3 +125,14 @@ NOTE: As of 5.0, the non-blocking, reactive org.springframework.web.reactive.cli
 
 --------------------------------
 ### Junit Test for Rest client and Webflux
+
+
+--------------------------------
+### Mono-vs-Flux
+ Flux is a stream which can emit 0..N elements:
+  - Flux<String> fl = Flux.just("a", "b", "c");
+ Mono is a stream of 0..1 elements:
+  - Mono<String> mn = Mono.just("hello");
+
+- https://dzone.com/articles/reactor-core-tutorial
+--------------------------------
