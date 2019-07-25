@@ -126,7 +126,9 @@ NOTE: As of 5.0, the non-blocking, reactive org.springframework.web.reactive.cli
 --------------------------------
 ### Junit Test for Rest client and Webflux
 
-
+ - https://stackoverflow.com/questions/45301220/how-to-mock-spring-webclient-in-unit-test
+ - https://stackoverflow.com/questions/45301220/how-to-mock-spring-webclient-in-unit-test?rq=1
+ - https://docs.spring.io/spring-boot/docs/1.5.2.RELEASE/reference/html/boot-features-testing.html
 --------------------------------
 ### Mono-vs-Flux
  Flux is a stream which can emit 0..N elements:
