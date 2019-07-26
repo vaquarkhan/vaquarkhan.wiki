@@ -1,5 +1,7 @@
 - https://learn.newrelic.com/
+- https://github.com/newrelic/webinar
 - https://docs.newrelic.com/docs/agents/java-agent/configuration/java-agent-error-configuration
 - https://docs.newrelic.com/docs/understand-dependencies/distributed-tracing/enable-configure/enable-distributed-tracing
 - https://docs.newrelic.com/docs/agents/java-agent/custom-instrumentation/troubleshooting-java-custom-instrumentation
 - https://docs.newrelic.com/docs/agents/java-agent/configuration/java-agent-configuration-config-file#h2-transaction-tracer
+- https://dzone.com/articles/notify-new-relic-of-jenkins-deploys
