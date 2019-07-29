@@ -121,151 +121,151 @@ NOTE: As of 5.0, the non-blocking, reactive org.springframework.web.reactive.cli
 - https://howtoprogram.xyz/2017/10/28/reactive-http-client-spring-5-webclient/
 
 
-   package com.example.controller;
+      package com.example.controller;
 
-    import org.springframework.web.bind.annotation.GetMapping;
-    import org.springframework.web.bind.annotation.PathVariable;
-    import org.springframework.web.bind.annotation.RestController;
-    import com.example.service.ContentService;
-    import com.example.service.Respose;
+        import org.springframework.web.bind.annotation.GetMapping;
+        import org.springframework.web.bind.annotation.PathVariable;
+        import org.springframework.web.bind.annotation.RestController;
+        import com.example.service.ContentService;
+        import com.example.service.Respose;
 
-     @RestController
-    public class WebClientController {
+        @RestController
+        public class WebClientController {
     
-    private ContentService contentService;
+         private ContentService contentService;
     
-    WebClientController(ContentService contentService) {
-        this.contentService = contentService;
-    }
-    //http://localhost:8081/employees/41391
-    @GetMapping("/employees/{id}")
-      Respose getPost(@PathVariable int id) {
+         WebClientController(ContentService contentService) {
+          this.contentService = contentService;
+       }
+       //http://localhost:8081/employees/41391
+       @GetMapping("/employees/{id}")
+        Respose getPost(@PathVariable int id) {
           return contentService.getPost(id);
-      }
-   }
+        }
+     }
 
 
 
+     package com.example.service;
 
-   package com.example.service;
-
-     public interface ContentService {
-       public Respose getPost(int id);
-   }
+      public interface ContentService {
+         public Respose getPost(int id);
+     }
 
 
-    package com.example.service;
+       package com.example.service;
 
-     public class Respose {
+        public class Respose {
 	
-	private int id;
-	private String employee_name;
-	private String employee_salary;
-	private int employee_age; 
-	private String profile_image;
-	private String body;
+	  private int id;
+	  private String employee_name;
+	  private String employee_salary;
+	  private int employee_age; 
+	  private String profile_image;
+	  private String body;
 	
-	public int getId() {
+	   public int getId() {
 		return id;
-	}
-	public void setId(int id) {
+	  }
+	  public void setId(int id) {
 		this.id = id;
-	}
-	public String getEmployee_name() {
+	  }
+	  public String getEmployee_name() {
 		return employee_name;
-	}
-	public void setEmployee_name(String employee_name) {
+	  }
+	  public void setEmployee_name(String employee_name) {
 		this.employee_name = employee_name;
-	}
-	public String getEmployee_salary() {
+	  }
+	  public String getEmployee_salary() {
 		return employee_salary;
-	}
-	public void setEmployee_salary(String employee_salary) {
+	  }
+	  public void setEmployee_salary(String employee_salary) {
 		this.employee_salary = employee_salary;
-	}
-	public int getEmployee_age() {
+	  }
+	  public int getEmployee_age() {
 		return employee_age;
-	}
-	public void setEmployee_age(int employee_age) {
+	  }
+	  public void setEmployee_age(int employee_age) {
 		this.employee_age = employee_age;
-	}
-	public String getProfile_image() {
+	 }
+	 public String getProfile_image() {
 		return profile_image;
-	}
-	public void setProfile_image(String profile_image) {
+	 }
+	 public void setProfile_image(String profile_image) {
 		this.profile_image = profile_image;
-	}
-	public String getBody() {
+	 }
+	 public String getBody() {
 		return body;
-	}
-	public void setBody(String body) {
+	 }
+	 public void setBody(String body) {
 		this.body = body;
-	}
-	@Override
-	public String toString() {
+	 }
+	 @Override
+	 public String toString() {
 		return "Respose [id=" + id + ", employee_name=" + employee_name + ", employee_salary=" + employee_salary
 				+ ", employee_age=" + employee_age + ", profile_image=" + profile_image + ", body=" + body 
-    + "]";
-	}
+      + "]";
+	 }
 	
-     }
+      }
 
 
-    package com.example.service;
+        package com.example.service;
 
-     import java.util.Base64;
-     import java.util.concurrent.TimeUnit;
-     import java.util.logging.Logger;
-     import javax.servlet.http.HttpServletRequest;
-     import org.springframework.beans.factory.annotation.Autowired;
-     import org.springframework.http.HttpHeaders;
-     import org.springframework.http.MediaType;
-     import org.springframework.http.client.reactive.ReactorClientHttpConnector;
-     import org.springframework.stereotype.Service;
-     import org.springframework.web.reactive.function.BodyInserters;
-     import org.springframework.web.reactive.function.client.ExchangeFilterFunction;
-     import org.springframework.web.reactive.function.client.WebClient;
-     import io.netty.handler.timeout.ReadTimeoutHandler;
-     import reactor.core.publisher.Mono;
-     import reactor.netty.http.client.HttpClient;
-     import reactor.netty.tcp.TcpClient;
+        import java.util.Base64;
+        import java.util.concurrent.TimeUnit;
+        import java.util.logging.Logger;
+        import javax.servlet.http.HttpServletRequest;
+        import org.springframework.beans.factory.annotation.Autowired;
+        import org.springframework.http.HttpHeaders;
+        import org.springframework.http.MediaType;
+        import org.springframework.http.client.reactive.ReactorClientHttpConnector;
+        import org.springframework.stereotype.Service;
+        import org.springframework.web.reactive.function.BodyInserters;
+        import org.springframework.web.reactive.function.client.ExchangeFilterFunction;
+        import org.springframework.web.reactive.function.client.WebClient;
+        import io.netty.handler.timeout.ReadTimeoutHandler;
+        import reactor.core.publisher.Mono;
+        import reactor.netty.http.client.HttpClient;
+        import reactor.netty.tcp.TcpClient;
 
 
 
-     @Service
-     public class ContentServiceImpl implements ContentService {
-      private static final Logger LOGGER = Logger.getLogger(ContentServiceImpl.class.getName());
-      @Autowired 
+       @Service
+        public class ContentServiceImpl implements ContentService {
+         private static final Logger LOGGER = Logger.getLogger(ContentServiceImpl.class.getName());
+        @Autowired 
 	private HttpServletRequest request;
     
-       /**
-       * 
-       * @return
-      */
-      public WebClient webClient() {
+        /**
+        * 
+        * @return
+       */
+       public WebClient webClient() {
 		TcpClient tcpClient = TcpClient.create()
                 .doOnConnected(connection -> connection.addHandlerLast(new ReadTimeoutHandler(30000, 
-           TimeUnit.MILLISECONDS)));
+            TimeUnit.MILLISECONDS)));
 		return WebClient.builder().clientConnector(new 
-          ReactorClientHttpConnector(HttpClient.from(tcpClient))).build();
-	}
+           ReactorClientHttpConnector(HttpClient.from(tcpClient))).build();
+	 }
 
-       private ExchangeFilterFunction logRequest() {
-        return (clientRequest, next) -> {
-            LOGGER.info("Request: {} {}" + clientRequest.method() + clientRequest.url());
-            clientRequest.headers()
-                    .forEach((name, values) -> values.forEach(value -> LOGGER.info("{}={}" + name + value)));
-            return next.exchange(clientRequest);
-         };
-     }
+         private ExchangeFilterFunction logRequest() {
+          return (clientRequest, next) -> {
+              LOGGER.info("Request: {} {}" + clientRequest.method() + clientRequest.url());
+              clientRequest.headers()
+                      .forEach((name, values) -> values.forEach(value -> LOGGER.info("{}={}" + name + value)));
+              return next.exchange(clientRequest);
+           };
+       }
 
-    /**
-     * 
-     */
-    @Override
-    public Respose getPost(int id) {
+        /**
+       * 
+       */
+      @Override
+        public Respose getPost(int id) {
         //return 
-       webClient().get().uri("http://dummy.restapiexample.com/api/v1/employees").retrieve().bodyToMono(Respose.class);
+         //webClient().get().uri("http://dummy.restapiexample.com/api/v1/employees")
+        //.retrieve().bodyToMono(Respose.class);
     	
 	       String uri ="http://dummy.restapiexample.com/api/v1/employees";
     	       String auth[]= {"xyz","xyz@ttm"};
@@ -273,7 +273,7 @@ NOTE: As of 5.0, the non-blocking, reactive org.springframework.web.reactive.cli
 		
     	
 		 //String requestHeader = this.request.getHeader(HttpHeaders.AUTHORIZATION);
-                //System.out.println("requestHeader="+requestHeader);
+                 //System.out.println("requestHeader="+requestHeader);
 			
 		 String responeJson=this.webClient()
 				.get()
@@ -289,18 +289,15 @@ NOTE: As of 5.0, the non-blocking, reactive org.springframework.web.reactive.cli
 				.doOnSuccess(onSuccess -> 
 				LOGGER.info("{\"Response\":{\",\"response\":" + onSuccess + "}}"))
 				.block();
-    	///
+    	    ///
     	 
-    	 ///
-    	 Respose res=new Respose();
-    	  res.setBody(responeJson);
-    	  return res;
+    	   ///
+    	   Respose res=new Respose();
+    	   res.setBody(responeJson);
+    	   return res;
     	
-    	
-    }
-    
-    
-}
+        }
+     }
 
 --------------------------------
 
