@@ -233,35 +233,35 @@ NOTE: As of 5.0, the non-blocking, reactive org.springframework.web.reactive.cli
 
        @Service
         public class ContentServiceImpl implements ContentService {
-         private static final Logger LOGGER = Logger.getLogger(ContentServiceImpl.class.getName());
-        @Autowired 
-	private HttpServletRequest request;
+           private static final Logger LOGGER = Logger.getLogger(ContentServiceImpl.class.getName());
+          @Autowired 
+	  private HttpServletRequest request;
     
-        /**
-        * 
-        * @return
-       */
-       public WebClient webClient() {
+          /**
+          * 
+          * @return
+         */
+         public WebClient webClient() {
 		TcpClient tcpClient = TcpClient.create()
                 .doOnConnected(connection -> connection.addHandlerLast(new ReadTimeoutHandler(30000, 
             TimeUnit.MILLISECONDS)));
 		return WebClient.builder().clientConnector(new 
            ReactorClientHttpConnector(HttpClient.from(tcpClient))).build();
-	 }
+	  }
 
-         private ExchangeFilterFunction logRequest() {
-          return (clientRequest, next) -> {
+          private ExchangeFilterFunction logRequest() {
+           return (clientRequest, next) -> {
               LOGGER.info("Request: {} {}" + clientRequest.method() + clientRequest.url());
               clientRequest.headers()
                       .forEach((name, values) -> values.forEach(value -> LOGGER.info("{}={}" + name + value)));
               return next.exchange(clientRequest);
-           };
-       }
+            };
+        }
 
         /**
-       * 
-       */
-      @Override
+        * 
+        */
+        @Override
         public Respose getPost(int id) {
         //return 
          //webClient().get().uri("http://dummy.restapiexample.com/api/v1/employees")
