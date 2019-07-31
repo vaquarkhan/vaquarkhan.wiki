@@ -221,7 +221,8 @@ Test class
  
  
  
- "jdbc:hive2://XX.XXX.XXXX.XX:2181,XX.XXX.XXXX.YY:2181,XX.XXX.XXXX.ZZ:2181/;serviceDiscoveryMode=zookeeper;zookeeperNameSpace=hiveserver2",
+                  "jdbc:hive2://XX.XXX.XXXX.XX:2181,XX.XXX.XXXX.YY:2181,XX.XXX.XXXX.ZZ:2181/;
+                  serviceDiscoveryMode=zookeeper;zookeeperNameSpace=hiveserver2",
 					"userid", "password");
 
 			System.out.println("connect: ----------------------------Connected");
