@@ -1,8 +1,8 @@
-import os
-import boto3
+     import os
+     import boto3
 
-AMI = os.environ['AMI']
-INSTANCE_TYPE = os.environ['INSTANCE_TYPE']
+    AMI = os.environ['AMI']
+    INSTANCE_TYPE = os.environ['INSTANCE_TYPE']
     KEY_NAME = os.environ['KEY_NAME']
     SUBNET_ID = os.environ['SUBNET_ID']
 
