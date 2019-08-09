@@ -80,7 +80,10 @@ Quit using exit() or Ctrl+D:
 
       >>> exit()
 
-Resources
+Resources:
+
          - Boto3 Documentation: https://boto3.amazonaws.com/v1/documentation/api/latest/index.html
+
          - Botocore Documentation: https://botocore.amazonaws.com/v1/documentation/api/latest/index.html
+
          - AWS Community Python Forum: https://forums.aws.amazon.com/forum.jspa?forumID=132
