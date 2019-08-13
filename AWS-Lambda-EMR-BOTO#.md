@@ -1,6 +1,6 @@
 Sample jobflow
 
-   {
+       {
         "Name": "Development Job Flow",
         "Instances": {
            "KeepJobFlowAliveWhenNoSteps": "false",
