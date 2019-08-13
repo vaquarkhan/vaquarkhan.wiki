@@ -1,39 +1,39 @@
 Sample jobflow
 
-{
-    "Name": "Development Job Flow",
-    "Instances": {
-        "KeepJobFlowAliveWhenNoSteps": "false",
-        "TerminationProtected": "false",
-        "InstanceGroups": [{
-            "Name": "Master Instance Group",
-            "InstanceRole": "MASTER",
-            "InstanceCount": 1,
-            "InstanceType": "m1.small",
-            "Market": "ON_DEMAND"
-        }]
-    },
-    "Steps": [{
-        "Name": "Example Streaming Step",
-        "ActionOnFailure": "CANCEL_AND_WAIT",
-        "HadoopJarStep": {
-            "Jar": "/home/hadoop/contrib/streaming/hadoop-streaming.jar",
-            "Args": [
-                "-input",
-                "s3://elasticmapreduce/samples/wordcount/input",
-                "-output",
-                "s3://examples-bucket/example-output",
-                "-mapper",
-                "s3://elasticmapreduce/samples/wordcount/wordSplitter.py",
-                "-reducer",
-                "aggregate"
-            ]
+   {
+        "Name": "Development Job Flow",
+        "Instances": {
+           "KeepJobFlowAliveWhenNoSteps": "false",
+           "TerminationProtected": "false",
+            "InstanceGroups": [{
+                "Name": "Master Instance Group",
+                "InstanceRole": "MASTER",
+                "InstanceCount": 1,
+                "InstanceType": "m1.small",
+                "Market": "ON_DEMAND"
+            }]
+          },
+        "Steps": [{
+             "Name": "Example Streaming Step",
+             "ActionOnFailure": "CANCEL_AND_WAIT",
+                "HadoopJarStep": {
+                    "Jar": "/home/hadoop/contrib/streaming/hadoop-streaming.jar",
+                  "Args": [
+                      "-input",
+                      "s3://elasticmapreduce/samples/wordcount/input",
+                      "-output",
+                      "s3://examples-bucket/example-output",
+                      "-mapper",
+                      "s3://elasticmapreduce/samples/wordcount/wordSplitter.py",
+                      "-reducer",
+                      "aggregate"
+                    ]
+               }
+            }],
+          "BootstrapActions": [],
+             "NewSupportedProduct": [],
+         "AmiVersion": "3.8.0"
         }
-    }],
-    "BootstrapActions": [],
-    "NewSupportedProduct": [],
-    "AmiVersion": "3.8.0"
-}
 
 
 ------------------------------
