@@ -55,3 +55,6 @@ Sample jobflow
 - https://stackoverflow.com/questions/46911082/boto-emr-add-step-and-auto-terminate
 - https://gist.github.com/meisheep/e3372c63d9152e060070e0e9bdf04bf8
 - https://chromium.googlesource.com/external/boto/+/master/boto/emr/connection.py
+
+------------------------------
+- https://aws.amazon.com/blogs/big-data/using-aws-lambda-for-event-driven-data-processing-pipelines/
