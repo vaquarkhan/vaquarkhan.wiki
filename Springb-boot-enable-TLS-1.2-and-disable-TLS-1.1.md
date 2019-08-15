@@ -40,7 +40,7 @@ To enable TLS 1.2 and to define the cipher list please do the following:
           server.ssl.enabled-protocols=TLSv1.2
 
 
-Example : Spring boot embedded tomcat configuration
+Example : Spring boot embedded tomcat configuration in properties 
 
 
 
@@ -56,6 +56,33 @@ Example : Spring boot embedded tomcat configuration
         CHACHA20-POLY1305,TLS_ECDHE-RSA-CHACHA20-POLY1305,TLS_ECDHE-ECDSA-AES128-GCM-SHA256,TLS_ECDHE-RSA-AES128-GCM- 
         SHA256,TLS_ECDHE-ECDSA-AES256-SHA384TLS_ECDHE-RSA-AES256-SHA384,TLS_ECDHE-ECDSA-AES128-SHA256,TLS_ECDHE-RSA- 
         AES128-SHA256
+
+
+
+Code :
+       @Bean
+       public EmbeddedServletContainerFactory servletContainerFactory()
+       {
+          TomcatEmbeddedServletContainerFactory factory = new TomcatEmbeddedServletContainerFactory();
+
+             factory.addConnectorCustomizers(new TomcatConnectorCustomizer()
+            {
+              @Override
+               public void customize(Connector connector)
+               {
+               connector.setAttribute("sslProtocols", "TLSv1.1,TLSv1.2");
+                connector.setAttribute("sslEnabledProtocols", "TLSv1.1,TLSv1.2");
+                }
+              });
+
+          return factory;
+        }
+
+
+YAML
+
+             server.ssl.enabled-protocols=TLSv1.1,TLSv1.2
+
 
 
 - https://howtodoinjava.com/spring-boot2/embedded-tomcat-configuration/
