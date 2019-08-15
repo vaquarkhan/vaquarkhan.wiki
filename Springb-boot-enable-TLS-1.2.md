@@ -16,6 +16,9 @@
 
 
 -----------------------------------
+
+# Enable TLS 1.2 
+
 Sring-boot versions 2 support TLS 1.2(Spring Boot default is TLS1.2)
 You can determine your version with the command: 
 
