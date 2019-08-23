@@ -28,3 +28,4 @@ Listener interface for the lifecycle of a Step.
 
 
 -----------------------------------
+https://www.desynit.com/dev-zone/java/spring-batch-log-the-record-count-during-processing/
