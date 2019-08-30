@@ -1,6 +1,10 @@
-            mvn enforcer:enforce
+Run command :           
+
+       mvn enforcer:enforce
 
 
+
+Add into POM file 
 
 
 
