@@ -1,7 +1,23 @@
      
 ![alt text](https://docs.spring.io/spring-batch/4.1.x/reference/html/images/chunk-oriented-processing.png)
 
+https://www.slideshare.net/stephenbhadran/sbjug-building-beautiful-batch-jobs
 
+
+The ItemReader interface has one “read” method that is called multiple times, each call returns one item read from the source and returning null when all input data has been exhausted. The resulting output of the ItemReader is collected into a list that is used to apply the business rules. There are many default implementations of ItemReader that have been provided with Spring Batch such as FlatFileItemReader, JdbcCursorItemReader, JdbcPagingItemReader, JpaPagingItemReader and StoredProcedureItemReader. Due to the extensibility of Spring Batch, you also have the ability to implement your own custom ItemReader if your requirements fall outside of the scope of the existing pre-built implementations.
+
+The ItemProcessor interface has one “process” method that is used for item transformation through applied business rules. Given an input item, which is one item resulting from the output of the ItemReader, apply the business rules and the processor either returns the modified item or a new item for continued processing. Or if continued processing of the item should not take place, the ItemProcessor should return a null value effectively filtering out the item. You also have the ability to chain processors together to apply very complex business rules, with the output of one processor becoming the input of the next processor in the chain and so on. Within the ItemProcessor implementation is where the bulk of the work by the developer will be as this is where most of your business logic will be applied. The resulting output of the ItemProcessor is collected into a list that will then be fed to the ItemWriter for output processing.
+
+The ItemWriter interface has one “write” method and that is called one time for the chunk being processed and is supplied the list items for generic output. There are many default implementations of ItemWriter that have been provided by Spring Batch such as FlatFileItemWriter, JdbcBatchItemWriter, and JpaItemWriter to name a few. Once again you also have ability to implement your own ItemWriter if you find that the provided implementations don’t fit your needs, one such example would be a PDF writer for generating reports.
+
+###Listener
+
+- JobExectionListener ( beforeJob, afterJob) @BeforeJob, @AfterJob
+- StepExecutionListener ( beforeStep, afterStep) @BeforeStep, @AfterStep
+- ChunkListener( beforeChunk, afterChunk ) @BeforeChunk, @AfterChunk
+- ItemReadListener (beforeRead, afterRead, onReadError) @BeforeRead, @AfterRead, @OnReadError
+- ItemProcessListener( beforeProcess, afterProcess, onProcessError ) @BeforeProcess, @AfterProcess, @OnProcessError
+- ItemWriteListener ( beforeWrite, afterWrite, onWriteError ) @BeforeWriter, @AfterWrite, @OnWriteError
 
      stepBuilders.get("step")
           .<Partner,Partner>chunk(1)
@@ -93,5 +109,20 @@ With XML, the ability to provide insight into what went wrong is difficult since
 - https://docs.spring.io/spring-batch/4.1.x/reference/html/step.html#configuringSkip
 
 ----------------------------------------------------------------------------------------
+Profile :+1: 
+
+set SPRING_PROFILES_ACTIVE=default,qa
+
+Externalize values :+1: read more in 
+
+java -cp  C:\dataloader\Vkhan-dataloader-1.0.0.jar -Dloader.main=com.syf.gemfire.jdbc.dataloader.dataLoaderApp -Dloader.path=C:\dataloader\test-dataloader\ org.springframework.boot.loader.PropertiesLauncher -Dspring.profiles.active=default,qa --spring.config.location=C:\dataloader\config\propertiesfile\
+
+Externalize domain and mapper jars :+1: 
+#TBD
+
+
+----------------------------------------------------------------------------------------
+
 
 - https://medium.com/fintonic-engineering/spring-batch-introduction-take-2-6e31af6d2c99
+- https://dzone.com/articles/spring-batch-tutorial-spring
