@@ -126,3 +126,5 @@ Externalize domain and mapper jars :+1:
 
 - https://medium.com/fintonic-engineering/spring-batch-introduction-take-2-6e31af6d2c99
 - https://dzone.com/articles/spring-batch-tutorial-spring
+- https://dzone.com/articles/spring-batch-csv-processing
+- https://github.com/nyla-solutions
