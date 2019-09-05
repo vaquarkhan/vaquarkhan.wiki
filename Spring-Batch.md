@@ -1,4 +1,9 @@
-       stepBuilders.get("step")
+     
+![alt text](https://docs.spring.io/spring-batch/4.1.x/reference/html/images/chunk-oriented-processing.png)
+
+
+
+     stepBuilders.get("step")
           .<Partner,Partner>chunk(1)
           .reader(reader())
          .processor(processor())
