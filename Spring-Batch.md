@@ -115,7 +115,7 @@ set SPRING_PROFILES_ACTIVE=default,qa
 
 Externalize values :+1: read more in 
 
-java -cp  C:\dataloader\Vkhan-dataloader-1.0.0.jar -Dloader.main=com.syf.gemfire.jdbc.dataloader.dataLoaderApp -Dloader.path=C:\dataloader\test-dataloader\ org.springframework.boot.loader.PropertiesLauncher -Dspring.profiles.active=default,qa --spring.config.location=C:\dataloader\config\propertiesfile\
+java -cp  C:\dataloader\Vkhan-dataloader-1.0.0.jar -Dloader.main=com.khan.vaquar.dataloader.dataLoaderApp -Dloader.path=C:\dataloader\test-dataloader\ org.springframework.boot.loader.PropertiesLauncher -Dspring.profiles.active=default,qa --spring.config.location=C:\dataloader\config\propertiesfile\
 
 Externalize domain and mapper jars :+1: 
 #TBD
