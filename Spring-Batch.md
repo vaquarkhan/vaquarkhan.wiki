@@ -14,10 +14,74 @@
          .skip(UnknownGenderException.class)
          .listener(logSkipListener())
          .build();
+
+-------------------------------------------------------------------
+
+
+				@Bean
+				public Job retrySample() {
+					return jobBuilderFactory.get("retrySample").start(mockStep()).build();
+				}
+
+				@Bean
+				public Step mockStep() {
+
+					return stepBuilderFactory.get("mockStep")
+								.<String, String>chunk(1)
+								.reader(itemReader()) 
+								.writer(itemWriter())
+								.faultTolerant()
+								.retry(Exception.class)
+								.retryLimit(10)
+
+								.build();            
+
+				}
+
+				@Bean
+				@JobScope
+				public ItemReader<String> itemReader() {
+					return new ItemReader<String>() {
+
+						@Override
+						public String read() throws Exception {
+							return "dkafj";
+						}
+					};
+				}
+
+				@Bean
+				@JobScope
+				public ItemWriter<String> itemWriter() {
+					return new ItemWriter<String>() {
+						@Override
+						public void write(List<? extends String> items) throws Exception {
+							items.forEach(item -> {System.out.println("got" + item);});
+							throw new Exception("booom");
+
+						}
+					};           
+				}
+
+
+
+-------------------------------------------------------------------
 T
 fault tolerant means that when an exception is thrown in processor, it will be processed in skip listener and then the next row/item will be processed in processor.
 
 The ItemWriter receives a list of items to write. If a skippable exception is thrown, Spring Batch attempts to determine which item actually caused the exception so only that item is skipped. The way this is done is the transaction is rolled back, the commit interval is changed to 1, and each item is then reprocessed and the write is attempted again. This allows only the item with the error to be skipped instead of needing to skip the entire chunk.
+
+- https://stackoverflow.com/questions/34529149/spring-batch-rollback-items
+- https://searchcode.com/codesearch/view/96805634/
+
+### Why Spring Batch doesn't implement behavior same as behavior on ItemWriter.write: failed chunk are divided onto chunks with size=1 and then processed on dedicated transaction?
+
+When an exception is thrown during the process or write phase of the step, we can provide the item that caused the error because we have a valid item. The issue with an exception that occurs during the read phase is that since an exception has been thrown, we don't have an item to give to anyone. The only way a reader has to communicate what the input was that caused the exception is by embedding information about that input into the exception being thrown. An example of this is when an exception is thrown during the parsing of a line in the FlatFileItemReader, we throw a FlatFileParseException. That exception has both the line number and the contents of the line that caused the exception. You can use the ItemReadListener#onReadError method to catch the exception and obtain the information provided in the exception there.
+
+### How I can log failed items?
+
+With XML, the ability to provide insight into what went wrong is difficult since it's not really within the reader's control (it's really a function of the unmarshaller and what went wrong there). The best you can do is to impute the bad record from the record count (via the ExecutionContext). That would tell you what number record caused the error within your XML file.
+
 
 
 
@@ -28,6 +92,6 @@ The ItemWriter receives a list of items to write. If a skippable exception is th
 - https://stackoverflow.com/questions/39134634/spring-batch-java-config-skip-step-when-exception-and-go-to-next-steps/39143725
 - https://docs.spring.io/spring-batch/4.1.x/reference/html/step.html#configuringSkip
 
+----------------------------------------------------------------------------------------
 
-
-
+- https://medium.com/fintonic-engineering/spring-batch-introduction-take-2-6e31af6d2c99
