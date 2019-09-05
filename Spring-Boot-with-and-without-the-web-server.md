@@ -19,3 +19,21 @@
              ConfigurableApplicationContext ctx = app.run(args);
            }
       }
+
+    or 
+    4) 
+       @SpringBootApplication
+       public class MyApplication {
+
+         public static void main(String[] args) {
+            new SpringApplicationBuilder(MyApplication.class)
+                .web(WebApplicationType.NONE) // .REACTIVE, .SERVLET
+               .run(args);
+            }
+        }
+
+      or 
+     5) 
+      spring.main.web-application-type=NONE 
+       # REACTIVE, SERVLET
+
