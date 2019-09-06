@@ -11,6 +11,7 @@ The ItemProcessor interface has one “process” method that is used for item t
 The ItemWriter interface has one “write” method and that is called one time for the chunk being processed and is supplied the list items for generic output. There are many default implementations of ItemWriter that have been provided by Spring Batch such as FlatFileItemWriter, JdbcBatchItemWriter, and JpaItemWriter to name a few. Once again you also have ability to implement your own ItemWriter if you find that the provided implementations don’t fit your needs, one such example would be a PDF writer for generating reports.
 
 ###Listener
+- https://github.com/vaquarkhan/vaquarkhan/wiki/Spring-Batch-Listener
 
 - JobExectionListener ( beforeJob, afterJob) @BeforeJob, @AfterJob
 - StepExecutionListener ( beforeStep, afterStep) @BeforeStep, @AfterStep
