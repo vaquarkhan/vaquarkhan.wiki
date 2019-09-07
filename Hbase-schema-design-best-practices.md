@@ -1,4 +1,19 @@
+An HBase table is made of column families which are the logical and physical grouping of columns. The columns in one family are stored separately from the columns in another family. If you have data that is not often queried, assign that data to a separate column family.
+
+Column families are stored in separate HFiles, keep the number of column families as small as possible. You also want to reduce the number of column families to reduce the frequency of MemStore flushes, and the frequency of compactions. And, by using the smallest number of column families possible, you can improve the LOAD time and reduce disk consumption.
+
+When you design data model it is very important to understand the usage of the data, especially which queries you would like to run efficiently (without full table scan) over data stored in HBase.
+
+
+
+
+--------------------------
+
 - https://www.slideshare.net/cloudera/hadoop-world-2011-advanced-hbase-schema-design
+- https://sumitpal.wordpress.com/2016/07/03/hbase-schema-design-example/
+- http://ianvarley.com/coding/HBaseSchema_HBaseCon2012.pdf
+- https://www.slideshare.net/hmisty/20090713-hbase-schema-design-case-studies
+- https://www.youtube.com/watch?v=_HLoH_PgrLk
 ------------------------
 - https://github.com/apache/hbase/blob/master/src/main/asciidoc/_chapters/schema_design.adoc
 - https://blog.cloudera.com/blog/2011/04/hbase-dos-and-donts/
@@ -72,4 +87,10 @@
 - https://subscription.packtpub.com/book/big_data_and_business_intelligence/9781783981045/5/ch05lvl1sec33/avoiding-region-hotspotting
 
 ------------------
+- https://www.ibm.com/support/knowledgecenter/SSPT3X_3.0.0/com.ibm.swg.im.infosphere.biginsights.analyze.doc/doc/bigsql_TuneHbase.html
 
+- http://hbase.apache.org/book.html#columnfamily
+- http://hbase.apache.org/book/schema.casestudies.html
+- http://www.slideshare.net/cloudera/5-h-base-schemahbasecon2012
+- http://www.evanconkle.com/2011/11/hbase-tutorial-creating-table/
+- http://www.slideshare.net/hmisty/20090713-hbase-schema-design-case-studies
