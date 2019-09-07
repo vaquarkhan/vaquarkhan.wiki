@@ -1,3 +1,5 @@
+- https://www.slideshare.net/cloudera/hadoop-world-2011-advanced-hbase-schema-design
+------------------------
 - https://github.com/apache/hbase/blob/master/src/main/asciidoc/_chapters/schema_design.adoc
 - https://blog.cloudera.com/blog/2011/04/hbase-dos-and-donts/
 - https://vimeo.com/98485789
