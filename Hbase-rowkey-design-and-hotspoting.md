@@ -7,10 +7,13 @@ Rows in HBase are sorted lexicographically by row key. This design optimizes for
 
 Hotspotting occurs when a large amount of client traffic is directed at one node, or only a few nodes, of a cluster. This traffic may represent reads, writes, or other operations. The traffic overwhelms the single machine responsible for hosting that region, causing performance degradation and potentially leading to region unavailability. This can also have adverse effects on other regions hosted by the same region server as that host is unable to service the requested load. 
 
-![Alt Text](https://cdn-images-1.medium.com/max/1600/1*os1hoijFv6Iupb11uKAKIA.gif)
+![Alt Text](https://ikailansays.files.wordpress.com/2011/01/hd-tablet-splitting.jpg?w=791&h=1024)
 
-![Alt Text](https://cdn-images-1.medium.com/max/1600/1*os1hoijFv6Iupb11uKAKIA.gif)
+![Alt Text](https://ikailansays.files.wordpress.com/2011/01/tablet-splitting-randomly-distributed-keys.jpg?w=768&h=593)
 
+![Alt Text](https://ikailansays.files.wordpress.com/2011/01/tablet-splitting-monotonically-increasing-keys.jpg?w=768&h=593)
+
+ images found on ikaisays.com
 
 ### Salting
 
