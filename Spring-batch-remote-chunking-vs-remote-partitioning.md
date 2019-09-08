@@ -31,9 +31,10 @@ Remote chunking is a horizontal scaling strategy and can be viewed as an impleme
 
 ### Remote partitioning
 Remote partitioning is similar to its local (vertical) equivalent in that identical copies of step including all its components are created. However, in case of remote partitioning, these step copies are executed on separate nodes. Just like in case of remote chunking, separate components from spring-batch-integration module are responsible for configuring step as a remote partitioning-based. In the sample application, partitions are handled by threads within the same virtual machine (just to make the deployment easier), but it’s enough to extract slave components to separate application context (or to define master/slave Spring profiles) to make partitions to be executed on a separate nodes.
+- 
+https://github.com/stellaxxx/batch/wiki/Difference-between-spring-batch-remote-chunking-and-remote-partitioning
 
-
-----------------------------------------------
+---------------------------------------------
 - http://www.ontheserverside.com/blog/2014/07/23/horizontal-and-vertical-scaling-strategies-for-batch-applications
 - https://stackoverflow.com/questions/20323229/difference-between-spring-batch-remote-chunking-and-remote-partitioning
 - https://subscription.packtpub.com/book/application_development/9781783553372/8/ch08lvl1sec46/remote-chunking
