@@ -1,0 +1,1 @@
+https://github.com/spring-projects/spring-data-gemfire/blob/master/src/main/asciidoc/reference/region.adoc
