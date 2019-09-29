@@ -40,3 +40,10 @@
 					kubectl taint nodes --all node-role.kubernetes.io/master- # Allow Kubernetes master nodes to run pods
 					kubeadm reset                                             # Reset current state
 					kubectl get secrets                                       # List all secrets
+
+
+- https://design.jboss.org/redhatdeveloper/marketing/kubernetes_cheatsheet/cheatsheet/cheat_sheet/images/kubernetes_cheat_sheet_r1v1.pdf
+
+- https://caylent.com/kubectl-commands-cheat-sheet
+
+- https://dzone.com/articles/kubectl-commands-cheat-sheet
