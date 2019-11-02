@@ -1,0 +1,1 @@
+https://stackoverflow.com/questions/38588923/how-to-send-sms-using-amazon-sns-from-a-aws-lambda-function
