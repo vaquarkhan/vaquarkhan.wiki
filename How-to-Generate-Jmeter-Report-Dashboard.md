@@ -14,3 +14,4 @@ Now run following command :+1
 - https://github.com/vaquarkhan/jmeter-example-test-plans
 - https://stackoverflow.com/questions/38263768/how-do-i-generate-a-dashboard-report-in-jmeter/38282263
 - https://learn-jmeter.blogspot.com/2016/10/how-to-generate-jmeter-report-dashboard.html
+- https://www.testingexcellence.com/jmeter-tutorial-testing-rest-web-services/
