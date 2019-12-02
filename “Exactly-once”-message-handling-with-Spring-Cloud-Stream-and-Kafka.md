@@ -1,0 +1,1 @@
+https://medium.com/evidend/exactly-once-message-handling-with-spring-cloud-stream-and-kafka-9a0d06a24e4d
