@@ -1,0 +1,1 @@
+https://wmarkito.wordpress.com/2015/01/04/integrating-gemfire-systems-over-wan-using-rest/
