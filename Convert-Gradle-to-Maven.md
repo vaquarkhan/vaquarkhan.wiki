@@ -13,3 +13,9 @@ Add Maven plugin  the build.gradle file.
                   dependencies {
                      compile 'commons-lang:commons-lang:2.3'
                    }
+
+Now run 
+
+                 gradle install
+
+ Directory containing build.gradle will do the job. It will create pom-default.xml in the build/poms subfolder
