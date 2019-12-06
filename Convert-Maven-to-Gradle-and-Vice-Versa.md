@@ -1,0 +1,1 @@
+https://dzone.com/articles/how-to-convert-maven-to-gradle-and-vice-versa
