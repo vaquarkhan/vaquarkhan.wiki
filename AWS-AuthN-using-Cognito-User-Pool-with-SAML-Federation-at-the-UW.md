@@ -1,0 +1,1 @@
+https://github.com/UWFosterIT/aws-cognito/wiki/Step-2:-AWS-API-Gateway-Cognito-User-Pool-Authorizer
