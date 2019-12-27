@@ -1,5 +1,12 @@
 Both the ID token and access token will expire after one hour. To use them after that you'll need the refresh token to refresh the access/id tokens for another hour. The refresh token expires after 30 days.Jun 15, 2018
 
+
+1. Auth tokens expire after an hour.
+2. A new auth token may be requested upon the issuance of a refresh token.
+3. After 1 to 30 days, Cognito will not issue a refresh token - the number of days is configured per app, in the App Client Settings.
+
+
+
 - https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-tokens-with-identity-providers.html
 
 
