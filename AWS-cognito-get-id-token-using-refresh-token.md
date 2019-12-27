@@ -29,3 +29,9 @@ Both the ID token and access token will expire after one hour. To use them after
 				}).then((res) => {
 					return res.json(); // this will give jwt id and access tokens
 				});
+
+
+
+
+When using Authentication with AWS Amplify, you don’t need to refresh Amazon Cognito tokens manually. The tokens are automatically refreshed by the library when necessary.
+- https://github.com/vaquarkhan/messaga
