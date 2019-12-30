@@ -1,6 +1,6 @@
 If we have following hardware then calculate spark 
 * 6 Node
-* 16 code 
+* 16 core 
 * 64 GB of Ram
 ------------------------------------------------
 * Number of executer (--num -executors)
