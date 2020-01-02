@@ -179,3 +179,5 @@ This is to to avoid potential SMS flooding. If you have a need to send identical
 
 Please note that the above limitations are regulations set up by Indian government. If the above still doesn’t explain the issue you’re running into when sending SMS to India, please write to us, we would love to help
 - https://stackoverflow.com/questions/48194394/is-there-a-best-approach-to-deploy-an-architecture-to-send-sms-using-a-microserv
+
+- https://medium.com/think-serverless/building-a-serverless-sms-sender-in-10-minutes-44e1c9ce326e
