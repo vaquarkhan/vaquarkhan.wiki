@@ -2,8 +2,8 @@ https://stackoverflow.com/questions/10957238/incorrect-string-value-when-trying-
 
 1) Create database table for Hindi and arabic
 
-     			create database hindi_test;
 
+     			create database hindi_test;
 
 			USE hindi_test;
 
