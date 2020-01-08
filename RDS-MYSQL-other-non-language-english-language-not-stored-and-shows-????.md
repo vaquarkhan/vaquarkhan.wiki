@@ -35,6 +35,7 @@ select version()
 
 change the column encoding from utf8 to utf8mb4. This encoding allows storage of characters that occupy 4 bytes in UTF-8.
 
+character_set_database	
 character_set_client, 
 character_set_connection, 
 character_set_results are utf8mb4: 
