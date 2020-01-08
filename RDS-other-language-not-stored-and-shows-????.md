@@ -14,7 +14,7 @@ https://stackoverflow.com/questions/10957238/incorrect-string-value-when-trying-
 
         INSERT INTO `hindi` (`data`) VALUES  ('कंप्यूटर');
         commit; 
-        SELECT * FROM tbl_hindi;
+        SELECT * FROM hindi;
 
 
 2) Create table in arabic
