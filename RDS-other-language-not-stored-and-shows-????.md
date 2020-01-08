@@ -1,34 +1,31 @@
 https://stackoverflow.com/questions/10957238/incorrect-string-value-when-trying-to-insert-utf-8-into-mysql-via-jdbc
 
-1) Create database table for Hindi 
+1) Create database table for Hindi and arabic
 
-      CREATE DATABASE hindi_test
-           CHARACTER SET utf8
-           COLLATE utf8_unicode_ci;
-
-       USE hindi_test;
-
-       CREATE TABLE `hindi` (
-            `data` varchar(200) COLLATE utf8_unicode_ci NOT NULL
-       ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
-
-        INSERT INTO `hindi` (`data`) VALUES  ('कंप्यूटर');
-        commit; 
-        SELECT * FROM hindi;
+     			create database hindi_test;
 
 
-2) Create table in arabic
+			USE hindi_test;
 
-       
+			CREATE TABLE `hindi` (
+				 `data` varchar(200) COLLATE utf8_unicode_ci NOT NULL
+			) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
-        CREATE TABLE `categories` (                        
-          `category_id` tinyint(2) NOT NULL auto_increment,           
-          `category_name` varchar(50)character set utf8 NOT NULL ,  
-        PRIMARY KEY  (`category_id`) 
+			 INSERT INTO `hindi` (`data`) VALUES  ('कंप्यूटर');
+			 commit; 
+			 
+			 SELECT * FROM hindi;
+
+			CREATE TABLE `arabic` (
+				 `data` varchar(200) COLLATE utf8_unicode_ci NOT NULL
+			) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 
-       insert into categories  (`category_id`, `category_name`)  values (1,'کتگوری');
-       commit;
+			insert into arabic  (`data`)  values ('کتگوری');
+			 commit; 
+
+			 SELECT * FROM arabic;
+
 
 
 -------------------------------------------------
