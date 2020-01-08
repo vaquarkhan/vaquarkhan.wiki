@@ -69,3 +69,4 @@ innodb_large_prefix=1
 - https://stackoverflow.com/questions/10957238/incorrect-string-value-when-trying-to-insert-utf-8-into-mysql-via-jdbc
 - https://dzone.com/articles/you-should-always-use-a-custom-db-parameter-group
 - https://www.youtube.com/watch?v=xZCN9Q-imPU
+- https://medium.com/@manish_demblani/breaking-out-from-the-mysql-character-set-hell-24c6a306e1e5
