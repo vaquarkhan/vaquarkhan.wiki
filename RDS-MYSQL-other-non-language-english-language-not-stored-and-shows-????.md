@@ -25,11 +25,18 @@
 			 commit; 
 
 			 SELECT * FROM arabic;
+---------------------------------------------
+2) Check version 
+select version()
 
+
+3) create parameter group
+
+change the column encoding from utf8 to utf8mb4. This encoding allows storage of characters that occupy 4 bytes in UTF-8.
 
 
 -------------------------------------------------
-
+- https://dev.mysql.com/doc/refman/5.5/en/charset-unicode-utf8mb4.html
 - https://stackoverflow.com/questions/10957238/incorrect-string-value-when-trying-to-insert-utf-8-into-mysql-via-jdbc
 - https://dzone.com/articles/you-should-always-use-a-custom-db-parameter-group
 - https://www.youtube.com/watch?v=xZCN9Q-imPU
