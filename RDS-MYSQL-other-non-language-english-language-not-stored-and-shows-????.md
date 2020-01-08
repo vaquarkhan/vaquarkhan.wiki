@@ -32,8 +32,14 @@ select version()
 
 3) create parameter group
 
+
 change the column encoding from utf8 to utf8mb4. This encoding allows storage of characters that occupy 4 bytes in UTF-8.
 
+character_set_client, 
+character_set_connection, 
+character_set_results are utf8mb4: 
+
+character_set_client and character_set_connection indicate the character set in which statements are sent by the client, character_set_results indicates the character set in which the server returns query results to the client
 
 -------------------------------------------------
 - https://dev.mysql.com/doc/refman/5.5/en/charset-unicode-utf8mb4.html
