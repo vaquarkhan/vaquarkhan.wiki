@@ -14,4 +14,8 @@ https://stackoverflow.com/questions/10957238/incorrect-string-value-when-trying-
 
      INSERT INTO `hindi` (`data`) VALUES  ('कंप्यूटर');
 
-2) 
+     
+      SELECT * FROM tbl_hindi;
+
+
+-------------------------------------------------
