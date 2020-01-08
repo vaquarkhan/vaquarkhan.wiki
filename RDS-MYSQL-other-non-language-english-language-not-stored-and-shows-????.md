@@ -1,4 +1,5 @@
 https://stackoverflow.com/questions/10957238/incorrect-string-value-when-trying-to-insert-utf-8-into-mysql-via-jdbc
+https://dzone.com/articles/you-should-always-use-a-custom-db-parameter-group
 
 1) Create database table for Hindi and arabic
 
