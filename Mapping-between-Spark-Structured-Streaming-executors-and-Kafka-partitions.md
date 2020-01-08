@@ -15,6 +15,8 @@ Correlation is "1:n(executor:partitions)": a Kafka partition can only be consume
 
  - https://stackoverflow.com/questions/42239005/spark-structured-stream-get-messages-from-only-one-partition-of-kafka
 
+------------------------------------------
+
 We have a Kafka topic with 3 partitions and consuming that data using spark structured streaming. I have 3 consumers (lets say consumer group A) reading from single partition each ,now i want to read from the same topic and I want to parallelize it by creating 3 consumers (say consumer group B) again each reading from single partition. As I'm using structured streaming I can't mention group.id explicitly.
 
 in this case we can use group.id as below for streaming
@@ -29,3 +31,14 @@ in this case we can use group.id as below for streaming
                       .option("startingOffsets", "latest")
                       .option("group.id",  processingGroup)
                       .load();
+
+
+----------------------------------
+Read only selected topic 
+
+          val inputDf = spark.readStream
+                 .format("kafka")
+                 .option("kafka.bootstrap.servers", brokers)
+                 .option("assign", """{"topic":[0]}""") 
+                 .option("startingOffsets", "latest")
+                 .load()
