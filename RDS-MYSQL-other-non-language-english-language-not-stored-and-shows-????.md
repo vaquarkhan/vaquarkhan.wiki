@@ -36,21 +36,32 @@ select version()
 change the column encoding from utf8 to utf8mb4. This encoding allows storage of characters that occupy 4 bytes in UTF-8.
 
 character_set_database	
+
 character_set_client, 
 character_set_connection, 
 character_set_results are utf8mb4: 
 
 character_set_client and character_set_connection indicate the character set in which statements are sent by the client, character_set_results indicates the character set in which the server returns query results to the client
 ------------------------------------------------
+
 character_set_client: utf8mb4
+
 character_set_database: utf8mb4
+
 character_set_results: utf8mb4
+
 character_set_connection: utf8mb4
+
 character_set_server: utf8mb4
+
 collation_connection: utf8mb4_unicode_ci
+
 collation_server: utf8mb4_unicode_ci
+
 innodb_file_format=barracuda
+
 innodb_file_per_table=1
+
 innodb_large_prefix=1
 
 -------------------------------------------------
