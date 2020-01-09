@@ -1,1 +1,8 @@
-https://stackoverflow.com/questions/52768054/cant-connect-to-phoenix-using-jdbc-in-spring-boot/59671626#59671626
+- https://stackoverflow.com/questions/52768054/cant-connect-to-phoenix-using-jdbc-in-spring-boot/59671626#59671626
+- https://community.cloudera.com/t5/Community-Articles/Phoenix-Part-4-working-with-Ranger/ta-p/249174
+- https://community.cloudera.com/t5/Community-Articles/Phoenix-Index-Basics-Part-1/ta-p/249178
+- https://community.cloudera.com/t5/Community-Articles/Phoenix-Part-2-issues-with-Global-Indexes/ta-p/249167
+- https://community.cloudera.com/t5/Community-Articles/Phoenix-Part-3-Issues-with-Global-Indexes/ta-p/249169
+- https://cwiki.apache.org/confluence/display/RANGER/HBase+Plugin
+- https://blog.cloudera.com/apache-phoenix-for-cdh/
+- https://stackoverflow.com/questions/46444676/apache-phoenix-how-can-start-the-query-server-and-thin-client-on-kerberos-clus
