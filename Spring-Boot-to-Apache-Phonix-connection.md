@@ -1,1 +1,1 @@
-TBD
+https://stackoverflow.com/questions/52768054/cant-connect-to-phoenix-using-jdbc-in-spring-boot/59671626#59671626
