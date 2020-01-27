@@ -1,0 +1,2 @@
+- https://stackoverflow.com/questions/52244808/backpressure-mechanism-in-spring-web-flux
+- https://stackoverflow.com/questions/52133048/how-to-limit-number-of-open-sockets-in-spring-webflux-webclient
