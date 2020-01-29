@@ -1,3 +1,5 @@
+
+- https://docs.databricks.com/data/data-sources/sql-databases.html
        
 val sqlContext = new SQLContext(sc)
 
