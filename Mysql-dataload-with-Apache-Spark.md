@@ -1,3 +1,25 @@
+                  val jdbcDF = 
+                       spark.read.format("jdbc")
+                      .options( 
+                           Map("url" ->  "jdbc:mysql://192.168.0.31:3306/testdb? 
+                                user=root&password=","root"->"convertToNull",
+                               "dbtable" -> "cmanalytics.demo_call_stats", 
+                               "fetchSize" -> "10000",
+                                "partitionColumn" -> "newpartition",
+                                "lowerBound" -> "0",
+                                "upperBound" -> "4",
+                                "numPartitions" -> "4"))
+                              .load()
+
+                       jdbcDF.createOrReplaceTempView("call_stats")
+
+                       val sqlDF = sql("select Count(*), classification_id from test_table where campaign_id = 77 group by 
+                                   classification_id")
+
+                           sqlDF.show()
+
+
+--------------------------------------------------
 
 Direct CSV:
 
@@ -85,6 +107,8 @@ In above example reading csv is fast as compare to jdbc call
                           predicates = predicates,
                           connectionProperties = new java.util.Properties()
                           )
+
+                                                                             Example ccreate by :Gianmario Spacagna
 
 -----------------------
 - https://github.com/awesome-spark/spark-gotchas/blob/master/05_spark_sql_and_dataset_api.md#parallelizing-reads
