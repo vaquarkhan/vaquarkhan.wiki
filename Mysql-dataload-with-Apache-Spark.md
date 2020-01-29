@@ -45,7 +45,46 @@ In above example reading csv is fast as compare to jdbc call
 
        -  Need to create useranges with lowerBound / upperBound for performance enhancement
 
+       - Every time use the JDBC driver to access a large table  should specify the partitioning strategy
+         otherwise it will create a DataFrame/RDD with a single partition and will overload the single JDBC connection.
 
+                   sqlctx.read.jdbc(
+                        url = "<URL>",
+                        table = "<TABLE>",
+                        columnName = "<INTEGRAL_COLUMN_TO_PARTITION>", 
+                        lowerBound = minValue,
+                        upperBound = maxValue,
+                        numPartitions = 20,
+                        connectionProperties = new java.util.Properties()
+                    )
+   
+              - If you don't have an uniformly distributed integral column you want to create some custom partitions by 
+                specifying custom predicates (where statements). 
+                  For example let's suppose you have a timestamp column and want to partition by date ranges:
+
+
+                  val predicates = 
+                    Array(
+                        "2015-06-20" -> "2015-06-30",
+                        "2015-07-01" -> "2015-07-10",
+                        "2015-07-11" -> "2015-07-20",
+                        "2015-07-21" -> "2015-07-31"
+                         )
+                      .map {
+                       case (start, end) => 
+                      s"cast(DAT_TME as date) >= date '$start'  AND cast(DAT_TME as date) <= date '$end'"
+                      }
+
+                     predicates.foreach(println)
+
+
+
+                   sqlctx.read.jdbc(
+                          url = "<URL>",
+                          table = "<TABLE>",
+                          predicates = predicates,
+                          connectionProperties = new java.util.Properties()
+                          )
 
 -----------------------
 - https://github.com/awesome-spark/spark-gotchas/blob/master/05_spark_sql_and_dataset_api.md#parallelizing-reads
