@@ -1,4 +1,29 @@
-                  val jdbcDF = 
+       
+val sqlContext = new SQLContext(sc)
+
+val dataframe_mysql = sqlContext
+    .read.format("jdbc")
+    .option("driver", "com.mysql.jdbc.Driver")
+    .option("url", url)
+    .option("dbtable", "MyTable")
+    .option("user", "MyUser").option("password", "MyPwd")
+    .load()
+
+        dataframe_mysql.registerTempTable("MyTable")
+
+       val lastNames = dataframe_mysql.sqlContext.sql("select lastName from MyTable")
+
+
+      // without pushdown predicates
+      .option("dbtable", "MyTable")
+
+      // with pushdown predicates
+      .option("dbtable", "(select lastName from MyTable) as T")
+
+
+Example :+1: 
+
+                val jdbcDF = 
                        spark.read.format("jdbc")
                       .options( 
                            Map("url" ->  "jdbc:mysql://192.168.0.31:3306/testdb? 
@@ -17,8 +42,6 @@
                                    classification_id")
 
                            sqlDF.show()
-
-
 --------------------------------------------------
 
 Direct CSV:
@@ -65,9 +88,9 @@ In above example reading csv is fast as compare to jdbc call
 						.format("jdbc")
 						.load();
 
-       -  Need to create useranges with lowerBound / upperBound for performance enhancement
+-  Need to create useranges with lowerBound / upperBound for performance enhancement
 
-       - Every time use the JDBC driver to access a large table  should specify the partitioning strategy
+ - Every time use the JDBC driver to access a large table  should specify the partitioning strategy
          otherwise it will create a DataFrame/RDD with a single partition and will overload the single JDBC connection.
 
                    sqlctx.read.jdbc(
@@ -80,9 +103,9 @@ In above example reading csv is fast as compare to jdbc call
                         connectionProperties = new java.util.Properties()
                     )
    
-              - If you don't have an uniformly distributed integral column you want to create some custom partitions by 
-                specifying custom predicates (where statements). 
-                  For example let's suppose you have a timestamp column and want to partition by date ranges:
+- If you don't have an uniformly distributed integral column you want to create some custom partitions by 
+  specifying custom predicates (where statements). 
+    For example let's suppose you have a timestamp column and want to partition by date ranges:
 
 
                   val predicates = 
@@ -109,6 +132,18 @@ In above example reading csv is fast as compare to jdbc call
                           )
 
                                                                              Example ccreate by :Gianmario Spacagna
+
+
+
+
+                     val predicates = Array[String]("int_id < 500000", "int_id >= 500000 && int_id < 1000000")
+
+                      val jdbcDF = spark.read.jdbc(
+                          url = dbUrl,
+                          table = table,
+                          predicates = predicates,
+                          connectionProperties = new Properties(???) // user, pass, db, etc.
+                        )
 
 -----------------------
 - https://github.com/awesome-spark/spark-gotchas/blob/master/05_spark_sql_and_dataset_api.md#parallelizing-reads
