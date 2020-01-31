@@ -14,11 +14,38 @@ Partitioning (a database design technique) improves performance, manageability, 
 Following types of partitioning are available in MySQL 5.6 :
 
 - RANGE Partitioning
+
+         CREATE TABLE sale_mast (bill_no INT NOT NULL, bill_date TIMESTAMP NOT NULL, 
+         cust_code VARCHAR(15) NOT NULL, amount DECIMAL(8,2) NOT NULL)  
+             PARTITION BY RANGE (UNIX_TIMESTAMP(bill_date))(
+             PARTITION p0 VALUES LESS THAN (UNIX_TIMESTAMP('2013-04-01')), 
+             PARTITION p1 VALUES LESS THAN (UNIX_TIMESTAMP('2013-07-01')), 
+             PARTITION p2 VALUES LESS THAN (UNIX_TIMESTAMP('2013-10-01')), 
+             PARTITION p3 VALUES LESS THAN (UNIX_TIMESTAMP('2014-01-01')));
+
+
+
+           INSERT INTO sale_mast VALUES 
+                  (1, '2013-01-02', 'C001', 125.56), 
+                  (2, '2013-01-25', 'C003', 456.50), 
+                  (3, '2013-02-15', 'C012', 365.00), 
+                  (4, '2013-03-26', 'C345', 785.00), 
+                  (5, '2013-04-19', 'C234', 656.00), 
+                  (6, '2013-05-31', 'C743', 854.00), 
+                  (7, '2013-06-11', 'C234', 542.00), 
+                  (8, '2013-07-24', 'C003', 300.00), 
+                  (9, '2013-08-02', 'C456', 475.20);
+R
 - LIST Partitioning
+
+
 - COLUMNS Partitioning
 - HASH Partitioning
 - KEY Partitioning
 - Subpartitioning
+
+-------------------------
+
 
 
 
