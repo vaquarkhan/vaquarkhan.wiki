@@ -9,5 +9,17 @@ Partitioning (a database design technique) improves performance, manageability, 
  Vertical partitioning divides a table into multiple tables that contain fewer columns. Like horizontal partitioning, in vertical partitioning a query scan fewer data which increases query performance. For example, a table that contains a number of very wide text or BLOB columns that aren't addressed often being broken into two tables that have the most referenced columns in one table and the text or BLOB data in another.
 
 
+## Types of MySQL partitioning
+
+Following types of partitioning are available in MySQL 5.6 :
+
+- RANGE Partitioning
+- LIST Partitioning
+- COLUMNS Partitioning
+- HASH Partitioning
+- KEY Partitioning
+- Subpartitioning
+
+
 
 - https://www.w3resource.com/mysql/mysql-partition.php
