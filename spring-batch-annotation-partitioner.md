@@ -1,0 +1,3 @@
+- https://stackoverflow.com/questions/30233597/spring-batch-annotation-partitioner-issue
+- https://itnext.io/batch-processing-large-data-sets-with-spring-boot-and-spring-batch-80b8f8c2411e
+- https://www.tutorialspoint.com/spring_batch/spring_batch_quick_guide.htm
