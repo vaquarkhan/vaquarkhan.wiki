@@ -4,11 +4,11 @@ If we have following hardware then calculate spark
 * 64 GB of Ram
 ------------------------------------------------
 * Number of executer (--num -executors)
-* Coures for each executer(--executorr-cores)
+* Cores for each executer(--executor-cores)
 * Memory for each executer (--executor-memory)
 ------------------------------------------------
 * --executer-memory controls the heap size
-* Node some overhead(controlledby spark.yarn.executor.memory.overhead) for off heap memory default is max
+* Node some overhead(controlled by spark.yarn.executor.memory.overhead) for off heap memory default is max
  (384 MB ,.07* Spark.executer.memory)
 ------------------------------------------------
 * 15 cores per executer can lead to bad HDFS I/O throughput.
@@ -23,7 +23,7 @@ If we have following hardware then calculate spark
 * 5 core per executor
 * -For max HDFS throughput
 * Cluster has 6*15 =90 cores in total
-* afer taking out Hadoop /Yarn daemon cores)
+* after taking out Hadoop /Yarn daemon cores)
 * 90 cores /5 cores/executor  (19/5=18-1)
 * =18 executors
 * Each node has 3 executors
