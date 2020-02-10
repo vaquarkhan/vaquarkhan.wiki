@@ -27,7 +27,7 @@ If we have following hardware then calculate spark
 * 90 cores /5 cores/executor  (19/5=18-1)
 * =18 executors
 * Each node has 3 executors
-* 63 GB/3 =21 GB ,21*(1 -0,07)
+* 63 GB/3 =21 GB ,21*(1 -0.07)
 * ~19 GB
 * 1 executor for AM=> 17 executor
 
