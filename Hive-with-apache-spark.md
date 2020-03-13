@@ -23,3 +23,134 @@ Error :
 
     org.apache.spark.sql.AnalysisException: java.lang.RuntimeException: java.lang.RuntimeException: The root scratch dir: 
     /tmp/hive on HDFS should be writable. Current permissions are: rw-rw-rw-;
+
+====================================================================================================
+
+				<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+					xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+					<modelVersion>4.0.0</modelVersion>
+					<groupId>com.khan.vaquar</groupId>
+					<artifactId>Example-java-spark</artifactId>
+					<packaging>jar</packaging>
+					<version>1.0-SNAPSHOT</version>
+					<name>NumberGenerator</name>
+					<url>http://maven.apache.org</url>
+
+					<properties>
+						<java.version>1.8</java.version>
+					</properties>
+					<dependencies>
+						<dependency>
+							<groupId>org.apache.spark</groupId>
+							<artifactId>spark-core_2.12</artifactId>
+							<version>2.4.0</version>
+						</dependency>
+						<dependency>
+							<groupId>org.apache.spark</groupId>
+							<artifactId>spark-sql_2.12</artifactId>
+							<version>2.4.0</version>
+						</dependency>
+						<dependency>
+							<groupId>org.apache.spark</groupId>
+							<artifactId>spark-mllib_2.12</artifactId>
+							<version>2.4.0</version>
+							<scope>runtime</scope>
+						</dependency>
+						<dependency>
+							<groupId>org.apache.spark</groupId>
+							<artifactId>spark-streaming_2.12</artifactId>
+							<version>2.4.0</version>
+							<scope>provided</scope>
+						</dependency>
+						<dependency>
+							<groupId>org.apache.spark</groupId>
+							<artifactId>spark-hive_2.12</artifactId>
+							<version>2.4.0</version>
+							<scope>provided</scope>
+						</dependency>
+						<dependency>
+							<groupId>com.thoughtworks.paranamer</groupId>
+							<artifactId>paranamer</artifactId>
+							<version>2.8</version>
+						</dependency>
+						<dependency>
+							<groupId>junit</groupId>
+							<artifactId>junit</artifactId>
+							<version>4.11</version>
+							<scope>test</scope>
+						</dependency>
+						<!-- Hive -->
+						<dependency>
+							<groupId>org.apache.hive</groupId>
+							<artifactId>hive-jdbc</artifactId>
+							<version>2.1.0</version>
+							<exclusions>
+								<exclusion>
+									<artifactId>jdk.tools</artifactId>
+									<groupId>jdk.tools</groupId>
+								</exclusion>
+								<exclusion>
+									<groupId>org.slf4j</groupId>
+									<artifactId>slf4j-api</artifactId>
+								</exclusion>
+							</exclusions>
+						</dependency>
+
+						<!-- A higher version of hbase-client is required to match the server -->
+						<dependency>
+							<groupId>org.apache.hbase</groupId>
+							<artifactId>hbase-client</artifactId>
+							<version>1.4.0</version>
+							<exclusions>
+								<exclusion>
+									<groupId>log4j</groupId>
+									<artifactId>log4j</artifactId>
+								</exclusion>
+								<exclusion>
+									<groupId>org.slf4j</groupId>
+									<artifactId>slf4j-log4j12</artifactId>
+								</exclusion>
+							</exclusions>
+						</dependency>
+
+						<dependency>
+							<groupId>org.apache.phoenix</groupId>
+							<artifactId>phoenix-core</artifactId>
+							<!-- This is the version of our Phoenix jar install -->
+							<version>4.7.0-HBase-1.1</version>
+							<exclusions>
+								<exclusion>
+									<groupId>org.apache.hbase</groupId>
+									<artifactId>hbase-client</artifactId>
+								</exclusion>
+								<exclusion>
+									<groupId>log4j</groupId>
+									<artifactId>log4j</artifactId>
+								</exclusion>
+								<exclusion>
+									<groupId>org.slf4j</groupId>
+									<artifactId>slf4j-log4j12</artifactId>
+								</exclusion>
+								<exclusion>
+									<groupId>org.mortbay.jetty</groupId>
+									<artifactId>servlet-api-2.5</artifactId>
+								</exclusion>
+								<exclusion>
+									<artifactId>servlet-api</artifactId>
+									<groupId>javax.servlet</groupId>
+								</exclusion>
+								<exclusion>
+									<groupId>jdk.tools</groupId>
+									<artifactId>jdk.tools</artifactId>
+								</exclusion>
+								<exclusion>
+									<groupId>sqlline</groupId>
+									<artifactId>sqlline</artifactId>
+								</exclusion>
+							</exclusions>
+						</dependency>
+
+
+					</dependencies>
+
+				</project>
