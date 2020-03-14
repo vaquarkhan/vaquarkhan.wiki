@@ -248,6 +248,21 @@ Spark 1.6
 				}
 			}
 
+----------------------------------
+# Create Table with define schema into Mysql using Apache Spark 
+
+Apache spark will be created automatically when you write the jdbcDf dataframe into Mysql ,In case if you want to specify the table schema,
+
+			jdbcDf
+			 .write
+			 .option("createTableColumnTypes", "name VARCHAR(500), age Int(3), address int, name VARCHAR(500)")
+			 .jdbc("jdbc:mysql://xx.yy.zz.nn:3306/schema", s"${tablename}", connectionProperties)
+
+
+# Defaine Priary Key in mysql table using apache Spark 
 
 ----------------------------------
-
+- https://stackoverflow.com/questions/46522884/read-data-from-mysql-in-spark-shell
+- https://stackoverflow.com/questions/27718382/how-to-work-with-mysql-and-apache-spark
+- https://stackoverflow.com/questions/39437028/connect-to-mysql-from-spark
+- https://dzone.com/articles/how-apache-spark-makes-your-slow-mysql-queries-10x
