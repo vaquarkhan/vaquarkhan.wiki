@@ -1,4 +1,7 @@
 
+- https://spark.apache.org/docs/latest/sql-data-sources-jdbc.html
+
+
           String hiveZookeeperLocation = "jdbc:hive2://xx.xx.xx.xx:2181,yy.yy.yy.yy:2181,zz.zz.zz.zz:2181/;serviceDiscoveryMode=zookeeper;zookeeperNameSpace=hiveserver2";
 
 		
