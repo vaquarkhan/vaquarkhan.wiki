@@ -160,7 +160,8 @@ Error :
 
 
 ---------------------------
-# Read from Hive write im Mysql
+
+# Read from Hive and write into Mysql
 
 			import org.apache.spark.sql.hive.HiveContext
 			val sqlContext = new HiveContext(sc)
@@ -176,3 +177,19 @@ Error :
 			   "driver" -> "com.mysql.jdbc.Driver"
 			  )).mode("append").save()
 			  
+
+----------------------------------
+
+# Read Mysql in apache Spark 
+			val jdbcDF = spark.read.format("jdbc").options(
+			  Map("url" ->  "jdbc:mysql://xx.yy.zz.nn:3307/schema?useUnicode=true&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=UTC&user=root&password=root",
+			  "dbtable" -> "radTableName",
+			  "fetchSize" -> "10000"
+			  )).load()
+			  
+			  jdbcDF.createOrReplaceTempView("TempTable")
+
+
+			val sqlDF = sql("select * FROM TempTable ")
+
+Note : We can define either dbtable or query , if need subset or only few columns use query
