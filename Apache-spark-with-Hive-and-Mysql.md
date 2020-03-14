@@ -275,3 +275,6 @@ Apache spark will be created automatically when you write the jdbcDf dataframe i
 - https://stackoverflow.com/questions/27718382/how-to-work-with-mysql-and-apache-spark
 - https://stackoverflow.com/questions/39437028/connect-to-mysql-from-spark
 - https://dzone.com/articles/how-apache-spark-makes-your-slow-mysql-queries-10x
+- https://stackoverflow.com/questions/30983982/how-to-use-jdbc-source-to-write-and-read-data-in-pyspark
+- https://www.edureka.co/blog/spark-sql-tutorial/
+- https://bigdataprogrammers.com/load-data-from-mysql-in-spark-using-jdbc/
