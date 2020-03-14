@@ -27,7 +27,7 @@ Error :
     org.apache.spark.sql.AnalysisException: java.lang.RuntimeException: java.lang.RuntimeException: The root scratch dir: 
     /tmp/hive on HDFS should be writable. Current permissions are: rw-rw-rw-;
 
-====================================================================================================
+-------------------------------
 
 				<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 					xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
@@ -193,3 +193,6 @@ Error :
 			val sqlDF = sql("select * FROM TempTable ")
 
 Note : We can define either dbtable or query , if need subset or only few columns use query
+
+
+--------------------------
