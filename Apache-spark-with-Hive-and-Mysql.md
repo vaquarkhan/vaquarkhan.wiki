@@ -261,6 +261,15 @@ Apache spark will be created automatically when you write the jdbcDf dataframe i
 
 # Defaine Priary Key in mysql table using apache Spark 
 
+
+
+
+# Spark JDBC writer supports following modes:
+
+	- append: Append contents of this :class:DataFrame to existing data.
+	- overwrite: Overwrite existing data.
+	- ignore: Silently ignore this operation if data already exists.
+	- error (default case): Throw an exception if data already exists
 ----------------------------------
 - https://stackoverflow.com/questions/46522884/read-data-from-mysql-in-spark-shell
 - https://stackoverflow.com/questions/27718382/how-to-work-with-mysql-and-apache-spark
