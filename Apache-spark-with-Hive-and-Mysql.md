@@ -162,17 +162,17 @@ Error :
 ---------------------------
 # Read from Hive write im Mysql
 
-import org.apache.spark.sql.hive.HiveContext
-val sqlContext = new HiveContext(sc)
-var db = sqlContext.sql("select * from vkhan.testTable")
+			import org.apache.spark.sql.hive.HiveContext
+			val sqlContext = new HiveContext(sc)
+			var db = sqlContext.sql("select * from vkhan.testTable")
 
-db.take(n).foreach(println)         #n, number of records
+			db.take(n).foreach(println)         #n, number of records
 
 
 
-db.write.format("jdbc").options(
-  Map("url" ->  "jdbc:mysql://xx.yy.xx.nn:3307schema?useUnicode=true&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=UTC&user=root&password=root",
-  "dbtable" -> "loadTable",
-   "driver" -> "com.mysql.jdbc.Driver"
-  )).mode("append").save()
-  
+			db.write.format("jdbc").options(
+			  Map("url" ->  "jdbc:mysql://xx.yy.xx.nn:3307schema?useUnicode=true&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=UTC&user=root&password=root",
+			  "dbtable" -> "loadTable",
+			   "driver" -> "com.mysql.jdbc.Driver"
+			  )).mode("append").save()
+			  
