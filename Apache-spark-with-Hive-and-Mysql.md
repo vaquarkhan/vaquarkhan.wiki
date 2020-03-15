@@ -20,6 +20,10 @@
 			   .getOrCreate();
 
 
+- https://spark.apache.org/docs/latest/sql-data-sources-hive-tables.html
+
+------------------------------------------------
+
 This setup will help o resolve error when you have no admin access on your machin and cannot run "chmod 777 to C:\tmp\hive"
 
 Error :
