@@ -264,7 +264,7 @@ Apache spark will be created automatically when you write the jdbcDf dataframe i
 
 
 # Defaine Priary Key in mysql table using apache Spark 
-
+ You can create table and use mode = append 
 
 # Write only selected column
 
