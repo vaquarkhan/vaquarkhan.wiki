@@ -288,6 +288,7 @@ Apache spark will be created automatically when you write the jdbcDf dataframe i
 
 
 ----------------------------------
+- https://medium.com/@radek.strnad/tips-for-using-jdbc-in-apache-spark-sql-396ea7b2e3d3
 - https://stackoverflow.com/questions/46522884/read-data-from-mysql-in-spark-shell
 - https://stackoverflow.com/questions/27718382/how-to-work-with-mysql-and-apache-spark
 - https://stackoverflow.com/questions/39437028/connect-to-mysql-from-spark
