@@ -295,7 +295,7 @@ We can control the parallelism by calling coalesce() or repartition() depending 
                df.repartition(10).write.mode(SaveMode.Append).jdbc(jdbcUrl, "test", connectionProperties)
 
 ----------------------------------
-
+- https://stackoverflow.com/questions/42696455/converting-mysql-table-to-spark-dataset-is-very-slow-compared-to-same-from-csv-f
 - https://medium.com/@radek.strnad/tips-for-using-jdbc-in-apache-spark-sql-396ea7b2e3d3
 - https://stackoverflow.com/questions/46522884/read-data-from-mysql-in-spark-shell
 - https://stackoverflow.com/questions/27718382/how-to-work-with-mysql-and-apache-spark
