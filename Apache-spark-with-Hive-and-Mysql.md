@@ -286,8 +286,16 @@ Apache spark will be created automatically when you write the jdbcDf dataframe i
 	- ignore: Silently ignore this operation if data already exists.
 	- error (default case): Throw an exception if data already exists
 
+----------------------------------
+
+We can control the parallelism by calling coalesce() or repartition() depending on the existing number of partitions. Call coalesce when reducing the number of partitions, and repartition when increasing the number of partitions.
+       
+// Given the number of partitions above, you can reduce the partition value by calling coalesce() or increase it by calling repartition() to manage the number of connections.
+
+               df.repartition(10).write.mode(SaveMode.Append).jdbc(jdbcUrl, "test", connectionProperties)
 
 ----------------------------------
+
 - https://medium.com/@radek.strnad/tips-for-using-jdbc-in-apache-spark-sql-396ea7b2e3d3
 - https://stackoverflow.com/questions/46522884/read-data-from-mysql-in-spark-shell
 - https://stackoverflow.com/questions/27718382/how-to-work-with-mysql-and-apache-spark
