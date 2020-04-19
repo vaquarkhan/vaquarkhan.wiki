@@ -72,3 +72,4 @@ https://blog.cloudera.com/blog/2015/03/how-to-tune-your-apache-spark-jobs-part-2
 
 
 ![](https://mapr.com/blog/resource-allocation-configuration-spark-yarn/assets/blogimages/Reallocation-Blog-Img3.png)
+- https://stackoverflow.com/questions/37871194/how-to-tune-spark-executor-number-cores-and-executor-memory
