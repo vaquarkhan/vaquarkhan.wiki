@@ -1,17 +1,17 @@
-`SELECT`
-  `id ,latitude,longitude,pinCode,city,country,(`
-    `3959 * acos (`
-      `cos ( radians(18.46951) )`
-      `* cos( radians( latitude ) )`
-      `* cos( radians( longitude ) - radians(<Search_longitude>) )`
-      `+ sin ( radians(<Search_latitude>) )`
-      `* sin( radians( latitude ) )`
-    `)`
-  `) AS distance`
-`FROM TABLE_NAME`
-`HAVING distance < 30`
-`ORDER BY distance`
-`LIMIT 0 , 20;`
+				SELECT
+				  id ,latitude,longitude,pinCode,city,country,(
+					3959 * acos (
+					  cos ( radians(18.46951) )
+					  * cos( radians( latitude ) )
+					  * cos( radians( longitude ) - radians(<Search_longitude>) )
+					  + sin ( radians(<Search_latitude>) )
+					  * sin( radians( latitude ) )
+					)
+				  ) AS distance
+				FROM TABLE_NAME
+				HAVING distance < 30
+				ORDER BY distance
+				LIMIT 0 , 20;
 
 
 
