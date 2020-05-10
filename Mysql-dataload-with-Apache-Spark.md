@@ -155,4 +155,5 @@ In above example reading csv is fast as compare to jdbc call
 - https://stackoverflow.com/q/32188295
 - https://stackoverflow.com/questions/39836279/spark-jdbc-df-limit-what-is-it-doing
 - https://stackoverflow.com/questions/30983982/how-to-use-jdbc-source-to-write-and-read-data-in-pyspark
+- https://medium.com/@thomaspt748/how-to-upsert-data-into-relational-database-using-spark-7d2d92e05bb9
 - 
