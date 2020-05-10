@@ -146,7 +146,8 @@ In above example reading csv is fast as compare to jdbc call
                           predicates = predicates,
                           connectionProperties = new Properties(???) // user, pass, db, etc.
                         )
-
+----------------------
+![](https://miro.medium.com/max/1400/1*eRxOi2rkxxdNsLIaeB0OGw.png)
 -----------------------
 - https://www.percona.com/blog/2016/08/17/apache-spark-makes-slow-mysql-queries-10x-faster/
 - https://github.com/awesome-spark/spark-gotchas/blob/master/05_spark_sql_and_dataset_api.md#parallelizing-reads
