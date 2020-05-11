@@ -1,0 +1,1 @@
+- https://blog.e-zest.com/how-to-simulate-network-bandwidth-in-jmeter
