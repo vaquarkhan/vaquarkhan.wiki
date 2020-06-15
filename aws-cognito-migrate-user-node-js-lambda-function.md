@@ -1,0 +1,1 @@
+https://stackoverflow.com/questions/57502338/aws-cognito-migrate-user-node-js-lambda-function-invoked-but-not-behaving-as-exp
