@@ -35,3 +35,4 @@
 
 
 - https://github.com/brettwooldridge/HikariCP#configuration-knobs-baby
+- https://www.javadevjournal.com/spring-boot/spring-boot-hikari/
