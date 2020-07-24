@@ -22,9 +22,9 @@ For example, logs under /var/log/spark may pile up, especially if you have loose
 
 You can check your current disk usage using commands such as
 
-$ hadoop fs -df -h /
+          $ hadoop fs -df -h /
 
-$ hadoop fs -du -h /
+          $ hadoop fs -du -h /
 
 Configuring RollingFileAppender and setting file location to YARN’s log directory will avoid disk overflow caused by large log files, and logs can be accessed using YARN’s log utility.
 
