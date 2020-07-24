@@ -296,6 +296,7 @@ We can control the parallelism by calling coalesce() or repartition() depending 
 
 
 - https://medium.com/@radek.strnad/tips-for-using-jdbc-in-apache-spark-sql-396ea7b2e3d3
+- https://dzone.com/articles/how-apache-spark-makes-your-slow-mysql-queries-10x
 ----------------------------------
 - https://stackoverflow.com/questions/42696455/converting-mysql-table-to-spark-dataset-is-very-slow-compared-to-same-from-csv-f
 - https://medium.com/@radek.strnad/tips-for-using-jdbc-in-apache-spark-sql-396ea7b2e3d3
