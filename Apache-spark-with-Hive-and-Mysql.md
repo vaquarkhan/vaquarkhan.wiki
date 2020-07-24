@@ -294,7 +294,7 @@ We can control the parallelism by calling coalesce() or repartition() depending 
 
                df.repartition(10).write.mode(SaveMode.Append).jdbc(jdbcUrl, "test", connectionProperties)
 
-
+- http://spark.apache.org/docs/latest/sql-data-sources-jdbc.html
 - https://medium.com/@radek.strnad/tips-for-using-jdbc-in-apache-spark-sql-396ea7b2e3d3
 - https://dzone.com/articles/how-apache-spark-makes-your-slow-mysql-queries-10x
 ----------------------------------
