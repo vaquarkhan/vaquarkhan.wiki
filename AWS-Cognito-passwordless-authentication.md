@@ -2,3 +2,4 @@
 - https://techinscribed.com/passwordless-phone-number-authentication-using-aws-amplify-cognito/
 - https://github.com/mikigraf/Passwordless-Authentication-with-React-and-AWS-Amplify
 - https://stackoverflow.com/questions/45666794/aws-cognito-user-pool-without-a-password
+- https://dev.to/duarten/passwordless-authentication-with-cognito-13c
