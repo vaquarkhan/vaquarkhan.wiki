@@ -1,0 +1,3 @@
+- https://aws.amazon.com/blogs/mobile/implementing-passwordless-email-authentication-with-amazon-cognito/
+- https://techinscribed.com/passwordless-phone-number-authentication-using-aws-amplify-cognito/
+- https://github.com/mikigraf/Passwordless-Authentication-with-React-and-AWS-Amplify
