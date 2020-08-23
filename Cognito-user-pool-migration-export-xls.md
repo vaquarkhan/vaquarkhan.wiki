@@ -12,3 +12,4 @@
 
 
 - https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-using-import-tool-csv-header.html
+- https://docs.amazonaws.cn/en_us/cognito/latest/developerguide/cognito-user-pools-import-users.html
