@@ -28,3 +28,11 @@ Max Parallelism = Min(total_CPU_Cores, shuffle_Partitions, Cardinality)
 4. Avoid partition skew - Consider 20 tasks. 1 of them is overloaded with work.
 The completion of job is dependent on slowest performing task.
 
+consider bucketing when know that YOU have to do the join on a recurring basis. In such case we can have buckets on both the big tables.
+
+Note : this involves shuffling (one time operation)
+
+But with this one time expense we can get performance gains every time we join.
+
+So how to decide whether to bucket or not?
+It's basically a design time decision. If you know you are doing this join as a one time join then bucketing is not justified. However, if you know that you will be doing join regularly, then you can do bucketing. Also you can go one more level by sorting it on the join key. In such case, Internally it will treat like SMB (sort merge bucket) join which will be a lot faster.
