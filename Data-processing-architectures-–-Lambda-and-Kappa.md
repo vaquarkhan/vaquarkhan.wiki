@@ -1,0 +1,1 @@
+- https://www.ericsson.com/en/blog/2015/11/data-processing-architectures--lambda-and-kappa
