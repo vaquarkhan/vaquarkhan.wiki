@@ -28,3 +28,7 @@ The advantage of Two Way SSL would be in knowing that the Cassandra nodes will n
 
 
 IMO, one Way SSL still offers a decent degree of security. The dev team will need to present a cert which validates up through the same CA (certificate authority) as the cert from the Cassandra nodes. Two Way SSL might be useful in a large org, helping to keep out connections from applications that have not first talked with your team.
+
+### Connect to cassandra:
+
+- https://github.com/wise-coders/cassandra-jdbc-driver
