@@ -32,3 +32,4 @@ IMO, one Way SSL still offers a decent degree of security. The dev team will nee
 ### Connect to cassandra:
 
 - https://github.com/wise-coders/cassandra-jdbc-driver
+- https://docs.apigee.com/api-platform/system-administration/about-ssl#:~:text=One%2Dway%20TLS%2FSSL,-The%20following%20figure&text=In%20a%20one%2Dway%20TLS,contains%20the%20server's%20private%20key.
