@@ -19,12 +19,24 @@ Establishing the encrypted channel using certificate-based 2-Way SSL involves: T
 
 On the other hand, with One Way SSL the client only verifies the server's certificate (from the same doc).
 
-### One Way SSL
-![Alt Text](https://i.stack.imgur.com/kz2cG.gif )
-
 The advantage of Two Way SSL would be in knowing that the Cassandra nodes will not allow a connection from an unknown client certificate.
 
 
+### One Way SSL
+![Alt Text](https://i.stack.imgur.com/kz2cG.gif )
+
+
+One-way authentication requires a TrustStore containing a signed, trusted SSL certificate for verifying the identity of the server. You can create a TrustStore and configure the driver to use it. If you do not configure the driver to use a specific TrustStore, then the driver uses the TrustStore named jssecacerts. If jssecacerts is not available, then the driver uses cacerts instead.
+
+You provide this information to the driver in the connection URL. For more information about the syntax of the connection URL, see Building the Connection URL.
+
+To configure one-way SSL authentication:
+
+1. If you are not using one of the default Java TrustStores, then configure the driver to access your TrustStore:
+    - Set the SSLTruststorePath property to the full path of the TrustStore.
+    - Set the SSLTruststorePwd property to your password for accessing the TrustStore.
+1. Set the SSLMode property to 1.
+1. Set the UseSslIdentityCheck property to 1.
 
 
 IMO, one Way SSL still offers a decent degree of security. The dev team will need to present a cert which validates up through the same CA (certificate authority) as the cert from the Cassandra nodes. Two Way SSL might be useful in a large org, helping to keep out connections from applications that have not first talked with your team.
