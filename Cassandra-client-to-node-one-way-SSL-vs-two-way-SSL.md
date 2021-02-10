@@ -17,9 +17,9 @@ Establishing the encrypted channel using certificate-based 2-Way SSL involves: T
 1. The server verifies the client’s credentials.
 1. If successful, the server grants access to the protected resource requested by the client.
 
-On the other hand, with One Way SSL the client only verifies the server's certificate (from the same doc).
 
 The advantage of Two Way SSL would be in knowing that the Cassandra nodes will not allow a connection from an unknown client certificate.
+On the other hand, with One Way SSL the client only verifies the server's certificate (from the same doc).
 
 
 ### One Way SSL
