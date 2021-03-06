@@ -34,3 +34,5 @@ This property controls the maximum size that the pool is allowed to reach, inclu
 - https://stackoverflow.com/questions/61341863/connection-pooling-with-hikaricp-springboot-and-kubernetes
 - https://www.baeldung.com/spring-boot-hikari
 - https://github.com/brettwooldridge/HikariCP/wiki/Bad-Behavior:-Handling-Database-Down
+- https://jaxenter.com/microservices-relational-spring-168321.
+= 
