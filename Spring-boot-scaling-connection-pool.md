@@ -1,4 +1,9 @@
-## Problem 
+## Problem : On scale PCF or kubernetes app eatup all database connections, Springboot app in a single-tenant host, when deployed in a multi-tenant host (cloud) degrades performance of other applications.
+
+1 instance 50 fix connection pool
+10 instance 500 fix connection pool
+20 instance 1000 fix connection pool
+
 
 
 connections = ((core_count * 2) + effective_spindle_count)
@@ -16,4 +21,5 @@ This property controls the maximum size that the pool is allowed to reach, inclu
 - https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing
 - https://github.com/pbelathur/spring-boot-performance-analysis
 - https://github.com/brettwooldridge/HikariCP/issues/1256
-- 
+- https://stackoverflow.com/questions/61341863/connection-pooling-with-hikaricp-springboot-and-kubernetes
+- https://www.baeldung.com/spring-boot-hikari
