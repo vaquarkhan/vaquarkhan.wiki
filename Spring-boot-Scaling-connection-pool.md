@@ -6,6 +6,14 @@ On scale PCF or kubernetes app eatup all database connections, Springboot app in
 10 instance 500 fix connection pool
 20 instance 1000 fix connection pool
 
+---------------------
+
+1 - Calculate the number of connections dividing the total desired number of connections for the instances of microservices will work well if you have a situation where your microservices don't need to drastically elastic scale.
+
+2 - Not having a pool at all and let the connections be opened on demand. This is what is being used in functional programming (like Amazon lambdas). It will reduce the total number of open connections but the downside is that you lose performance as per opening connections on the fly is expensive.
+
+
+------------------
 
 
 connections = ((core_count * 2) + effective_spindle_count)
