@@ -13,3 +13,7 @@ spark.cassandra.connection.ssl.enabled true
 spark.cassandra.connection.ssl.trustStore.password
 spark.cassandra.connection.ssl.trustStore.path truststore.jks
 spark.cassandra.connection.ssl.trustStore.type JKS
+
+- https://github.com/datastax/spark-cassandra-connector/blob/master/doc/reference.md#cassandra-ssl-connection-options
+- https://stackoverflow.com/questions/31327756/how-to-configure-ssl-between-spark-and-cassandra
+- https://stackoverflow.com/questions/47557871/connect-cassandra-node-with-spark
