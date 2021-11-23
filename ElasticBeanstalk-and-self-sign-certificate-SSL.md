@@ -1,0 +1,1 @@
+https://stackoverflow.com/questions/18754089/trouble-getting-https-to-work-with-self-signed-certificate-on-aws-elastic-load-b
