@@ -1,0 +1,3 @@
+- https://www.isolineltd.com/blog/reading-and-writing-parquet-files-in-different-languages.html
+- https://github.com/nezihyigitbasi/FlinkParquet
+- https://github.com/FelixNeutatz/parquet-flinktacular
