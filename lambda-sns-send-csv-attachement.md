@@ -1,0 +1,1 @@
+https://stackoverflow.com/questions/51199791/aws-lambda-generate-csv-in-memory-and-send-it-as-an-attachment-to-an-email
