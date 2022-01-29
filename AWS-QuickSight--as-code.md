@@ -9,4 +9,6 @@
 - https://docs.aws.amazon.com/AWSJavaScriptSDK/latest/AWS/QuickSight.html
 - https://aws-blog.de/2021/09/building-quicksight-datasets-with-cdk-s3.html
 - https://stackoverflow.com/questions/58298581/copy-aws-quicksight-analysis-to-another-account
+- https://www.youtube.com/watch?v=ApPXu4J0-eg
+
 
