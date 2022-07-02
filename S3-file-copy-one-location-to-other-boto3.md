@@ -31,3 +31,5 @@
 						'body': json.dumps('Hello from Lambda!')
 					}
 					'''
+
+Trigger is cloudwatch event and Schedule expression: rate(1 minute)
