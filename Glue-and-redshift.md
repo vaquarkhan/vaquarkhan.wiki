@@ -31,6 +31,13 @@
 					"SELECT COUNT(*) FROM table_df"
 					)
 
+======================================================
+
+AWS Glue service internally handles the write_dynamic_frame_from_jdbc_conf method for redshift is to write the Glue DyanamicFrame data into multiple CSV files and create a manifest file onto the S3 location specified in the temporary directory parameter of the Glue job. Then these CSV files are loaded into the redshift database via [COPY command](https://docs.aws.amazon.com/redshift/latest/dg/r_COPY.html) using the manifest file. And as CSV does not support map data type the Glue job was failing.
+
+- https://aprakash.wordpress.com/2021/03/28/aws-glue-job-fails-with-csv-data-source-does-not-support-map-data-type-error/
+
+======================================================
 
 
 - https://stackoverflow.com/questions/69219209/aws-glue-error-an-error-occurred-while-calling-o75-pywritedynamicframe-cannot
