@@ -30,3 +30,9 @@
 				sqlDF = spark.sql(
 					"SELECT COUNT(*) FROM table_df"
 					)
+
+
+
+- https://stackoverflow.com/questions/69219209/aws-glue-error-an-error-occurred-while-calling-o75-pywritedynamicframe-cannot
+- https://stackoverflow.com/questions/48257351/error-while-connecting-pyspark-to-aws-redshift
+- https://stackoverflow.com/questions/67483163/py4j-protocol-py4jjavaerror-an-error-occurred-while-calling-o133-pywritedynamic
