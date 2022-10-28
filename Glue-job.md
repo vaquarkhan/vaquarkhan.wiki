@@ -60,6 +60,5 @@
 			   datasink4 = glueContext.write_dynamic_frame.from_options(frame = datasource0, connection_type = "s3", 
                            connection_options = {"path": "s3://aws-glue-tpcds-parquet/"+ tableName + "/"},
                            format = "parquet", transformation_ctx = "datasink4")
-enecccbldvgitetvghjlivdhkdircknrbvjcuedvccrv
 
 			job.commit()
