@@ -7,6 +7,13 @@
 - https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-etl-partitions.html
 
 ===========================
+Pushdown predicate
+			datasource0 = glueContext.create_dynamic_frame.from_catalog(database = "mission_db", table_name = "data", 
+                         transformation_ctx =
+			AWS ("datasource0",push_down_predicate = "(partition_0 == '2021' and partition_1 == '01')")
+
+
+===========================
 
 Spark 3.0 : Adaptive Query Execution & Dynamic Partition Pruning
 - https://www.linkedin.com/pulse/spark-30-adaptive-query-execution-dynamic-partition-pruning-rajak/
