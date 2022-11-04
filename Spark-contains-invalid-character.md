@@ -1,4 +1,7 @@
-				from pyspark.sql import SparkSession
+### Remove Special Characters from Column in PySpark DataFrame
+	
+
+			from pyspark.sql import SparkSession
 				from pyspark.sql.functions import regexp_replace
 
 				app_name = "PySpark regex_replace Example"
@@ -23,3 +26,14 @@
 													).alias('replaced_str'))
 
 				df.show()
+
+
+
+
+
+Parquet doesn't allow storing such column names. I'd say it's better engineering practice for you to follow some convention yourself and fix the names rather than having some system arbitrarily fix it for you.
+
+                    for c in df.columns:
+                   df = df.withColumnRenamed(c, c.replace( ";" , ""))
+
+
