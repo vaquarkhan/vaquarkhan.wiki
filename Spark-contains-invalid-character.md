@@ -37,3 +37,15 @@ Parquet doesn't allow storing such column names. I'd say it's better engineering
                    df = df.withColumnRenamed(c, c.replace( ";" , ""))
 
 
+OR 
+
+			df
+			  .columns
+			  .foldLeft(df){(newdf, colname) =>
+				newdf.withColumnRenamed(colname, colname.replace(" ", "_").replace(".", "_"))
+			  }
+			  .show
+
+- https://stackoverflow.com/questions/69440559/spark-how-to-rename-dynamically-special-characters-in-nested-struct-fields
+- https://stackoverflow.com/questions/43004849/rename-nested-field-in-spark-dataframe
+- https://mungingdata.com/pyspark/avoid-dots-periods-column-names/
