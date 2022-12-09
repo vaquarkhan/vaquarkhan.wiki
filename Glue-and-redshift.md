@@ -32,6 +32,7 @@
 					)
 
 ======================================================
+- https://noise.getoto.net/2022/11/29/new-amazon-redshift-integration-with-apache-spark/
 
 AWS Glue service internally handles the write_dynamic_frame_from_jdbc_conf method for redshift is to write the Glue DyanamicFrame data into multiple CSV files and create a manifest file onto the S3 location specified in the temporary directory parameter of the Glue job. Then these CSV files are loaded into the redshift database via [COPY command](https://docs.aws.amazon.com/redshift/latest/dg/r_COPY.html) using the manifest file. And as CSV does not support map data type the Glue job was failing.
 
