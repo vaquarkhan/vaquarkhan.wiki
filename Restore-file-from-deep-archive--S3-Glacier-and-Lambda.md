@@ -67,3 +67,16 @@ One restore done run 2nd lambda
                                                         obj.bucket_name, 'Key': obj.key})
 
 - https://www.infinityworks.com/insights/restoring-2-million-objects-from-glacier/
+
+		aws glacier initiate-job --account-id XXXXXXXXXXXXXXXX --vault-name XXX-vault --job-parameters "{ \"Type\": \"inventory- 
+              
+            retrieval\" }"
+
+
+		{
+			"location": "/XXXXXX/vaults/xxx-vault/jobs/YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY",
+			"jobId": "TYTYTYTYTYTYTTYTYTYTYTYTYTYTYTYTYYYYTTTY1"
+		}
+
+
+- https://www.alterio.us/post/unknown-options-inventory-retrieval
