@@ -65,3 +65,5 @@ One restore done run 2nd lambda
 							print(dest_key)
 							s3.Object(dest_bucket.name, dest_key).copy_from(CopySource = {'Bucket': 
                                                         obj.bucket_name, 'Key': obj.key})
+
+- https://www.infinityworks.com/insights/restoring-2-million-objects-from-glacier/
