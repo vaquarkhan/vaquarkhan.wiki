@@ -63,3 +63,4 @@
 
 - https://aws.amazon.com/premiumsupport/knowledge-center/lambda-function-assume-iam-role/
 - https://tomgregory.com/jenkins-assume-role-in-another-aws-account/
+- https://www.youtube.com/watch?v=Ob1zYHjqNwo
