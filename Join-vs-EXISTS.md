@@ -25,16 +25,18 @@ SELECT a, b, c
 
 
 ======================================================================================================
-SELECT column1, column2
-FROM table1
-WHERE EXISTS (
-  SELECT 1
-  FROM table2
-  WHERE table1.column3 = table2.column3
-)
 
 
-SELECT table1.column1, table1.column2
-FROM table1
-JOIN table2
-ON table1.column3 = table2.column3
+`SELECT column1, column2`
+`FROM table1`
+`WHERE EXISTS (`
+  `SELECT 1`
+  `FROM table2`
+  `WHERE table1.column3 = table2.column3`
+`)`
+
+
+`SELECT table1.column1, table1.column2`
+`FROM table1`
+`JOIN table2`
+`ON table1.column3 = table2.column3`
