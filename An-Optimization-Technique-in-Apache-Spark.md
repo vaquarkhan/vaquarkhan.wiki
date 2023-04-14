@@ -1,0 +1,1 @@
+- An Optimization Technique in Apache Sparkhttps://medium.com/@charchitpatidar/data-serialization-an-optimization-technique-in-apache-spark-22f070628f6c
