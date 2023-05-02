@@ -1,0 +1,1 @@
+https://aws.amazon.com/blogs/big-data/monitor-optimize-cost-glue-spark/
