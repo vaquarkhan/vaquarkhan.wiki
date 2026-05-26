@@ -15,7 +15,7 @@
 
 > **Horizontal scaling** means you scale by adding more machines into your pool of resources, whereas **Vertical scaling** means you scale by adding more power (CPU, RAM) to an existing machine.
 
-An easy way to remember this: think of a machine on a server rack — we add more machines across the **horizontal** direction and add more resources to a machine in the **vertical** direction.
+An easy way to remember this: think of a machine on a server rack  we add more machines across the **horizontal** direction and add more resources to a machine in the **vertical** direction.
 
 ```mermaid
 graph LR
@@ -40,7 +40,7 @@ graph LR
 
 ## ↔️ Horizontal Scaling (Scale-Out)
 
-**Horizontal Scaling** — also referred to as **"scale-out"** — is the addition of more machines or setting up a cluster / distributed environment for your software system.
+**Horizontal Scaling** - also referred to as **"scale-out"** - is the addition of more machines or setting up a cluster / distributed environment for your software system.
 
 This usually requires a **load-balancer** program which is a middleware component in the standard 3-tier client-server architectural model.
 
